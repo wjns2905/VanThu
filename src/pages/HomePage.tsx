@@ -258,69 +258,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* PARTNER ECOSYSTEM STRIP (29+ PARTNERS BY CATEGORY) */}
-      <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-white p-5 shadow-xs">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3.5">
-            <div>
-              <p className="font-display text-sm font-bold text-[var(--color-ink-900)]">
-                Hệ sinh thái {TRAVEL_PARTNERS.length} đối tác du lịch liên kết toàn quốc
-              </p>
-              <p className="mt-0.5 text-xs text-[var(--color-ink-500)]">
-                Hàng không · Tàu xe · Taxi ghép chuyến · Khách sạn & Homestay · Nhà hàng · Khu vui chơi
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {[
-                'Tất cả',
-                'Hàng không',
-                'Tàu hỏa & Xe khách',
-                'Taxi & Xe ghép',
-                'Khách sạn & Resort',
-                'Nhà hàng & Ẩm thực',
-                'Khu vui chơi & Show',
-              ].map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setPartnerCategory(cat)}
-                  className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
-                    partnerCategory === cat
-                      ? 'bg-[var(--color-sky-700)] text-white'
-                      : 'bg-[#F8FAFB] text-[var(--color-ink-700)] hover:bg-[var(--color-jade-100)]'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-center gap-2.5">
-            {TRAVEL_PARTNERS.filter(
-              (p) => partnerCategory === 'Tất cả' || p.category === partnerCategory,
-            ).map((p) => (
-              <Link
-                key={p.id}
-                to="/dat-ve"
-                title={`${p.name} — ${p.perk}`}
-                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[#F8FAFB] px-2.5 py-1.5 transition-colors hover:border-[var(--color-sky-500)] hover:bg-white"
-              >
-                <PartnerLogo partnerId={p.id} size="sm" />
-                <div className="text-left">
-                  <span className="block text-xs font-bold text-[var(--color-ink-900)]">
-                    {p.name}
-                  </span>
-                  <span className="block text-[10px] text-[var(--color-ink-500)]">
-                    {p.perk}
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* AGODA-STYLE 3-CARD PROMO DEALS STRIP */}
       <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
@@ -835,6 +772,69 @@ export function HomePage() {
                   </span>
                 </div>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PARTNER ECOSYSTEM STRIP AT BOTTOM OF HOMEPAGE */}
+      <section className="mx-auto max-w-7xl px-4 pb-6 pt-12 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-white p-5 shadow-xs sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+            <div>
+              <h2 className="font-display text-base font-bold text-[var(--color-ink-900)] sm:text-lg">
+                Hệ sinh thái {TRAVEL_PARTNERS.length} đối tác du lịch liên kết toàn quốc
+              </h2>
+              <p className="mt-0.5 text-xs text-[var(--color-ink-500)]">
+                Hàng không · Tàu xe · Taxi ghép chuyến · Khách sạn & Homestay · Nhà hàng · Khu vui chơi
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {[
+                'Tất cả',
+                'Hàng không',
+                'Tàu hỏa & Xe khách',
+                'Taxi & Xe ghép',
+                'Khách sạn & Resort',
+                'Nhà hàng & Ẩm thực',
+                'Khu vui chơi & Show',
+              ].map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setPartnerCategory(cat)}
+                  className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
+                    partnerCategory === cat
+                      ? 'bg-[var(--color-sky-700)] text-white'
+                      : 'bg-[#F8FAFB] text-[var(--color-ink-700)] hover:bg-[var(--color-jade-100)]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            {TRAVEL_PARTNERS.filter(
+              (p) => partnerCategory === 'Tất cả' || p.category === partnerCategory,
+            ).map((p) => (
+              <Link
+                key={p.id}
+                to="/dat-ve"
+                title={`${p.name} — ${p.perk}`}
+                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[#F8FAFB] px-2.5 py-1.5 transition-colors hover:border-[var(--color-sky-500)] hover:bg-white"
+              >
+                <PartnerLogo partnerId={p.id} size="sm" />
+                <div className="text-left">
+                  <span className="block text-xs font-bold text-[var(--color-ink-900)]">
+                    {p.name}
+                  </span>
+                  <span className="block text-[10px] text-[var(--color-ink-500)]">
+                    {p.perk}
+                  </span>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
