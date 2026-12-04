@@ -150,13 +150,13 @@ export function HomePage() {
         </div>
 
         {/* Overlapping White Multi-Tab Search Bar */}
-        <div className="relative z-20 mx-auto -mt-16 max-w-5xl px-4 sm:px-6">
+        <div className="relative z-20 mx-auto -mt-16 max-w-6xl px-4 sm:px-6">
           <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-white shadow-[0_20px_50px_-15px_rgba(15,41,46,0.22)]">
             {/* Search Category Tabs */}
             <div
               role="tablist"
               aria-label="Loại hình tìm kiếm"
-              className="flex overflow-x-auto border-b border-[var(--border-subtle)] bg-[#F8FAFB] px-2 pt-2 sm:justify-center sm:gap-1"
+              className="flex justify-start overflow-x-auto border-b border-[var(--border-subtle)] bg-[#F8FAFB] px-2 pt-2 lg:justify-center lg:gap-0.5 lg:overflow-x-visible"
             >
               {[
                 { id: 'tour', label: 'Ghép chuyến', icon: Users },
@@ -176,7 +176,7 @@ export function HomePage() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setSearchTab(t.id as SearchTab)}
-                    className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-xs font-bold transition-colors sm:text-sm ${
+                    className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 text-xs font-bold transition-colors sm:px-3.5 sm:text-[13px] ${
                       active
                         ? 'border-[var(--color-sky-700)] bg-white text-[var(--color-sky-800)]'
                         : 'border-transparent text-[var(--color-ink-700)] hover:text-[var(--color-ink-900)]'
