@@ -335,59 +335,95 @@ export function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
+        <div className="mt-4 grid gap-5 md:grid-cols-3">
           <Link
             to="/dat-ve?tab=hotel"
-            className="group relative overflow-hidden rounded-2xl border border-[var(--color-jade-300)] bg-gradient-to-br from-[#1C4D46] to-[#2B6C61] p-5 text-white shadow-sm transition-transform hover:-translate-y-0.5"
+            className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:border-[var(--color-jade-500)] hover:shadow-md"
           >
-            <span className="inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold">
-              TIẾT KIỆM 50%
-            </span>
-            <h3 className="font-display mt-3 text-lg font-bold">
-              Ở ghép phòng đôi — Chia đôi chi phí
-            </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-white/85">
-              Phòng 600.000đ/đêm ở 2 đêm chỉ còn 600.000đ/người với 2 giường đơn tách biệt.
-            </p>
-            <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#B3E5D8] group-hover:underline">
-              Tìm phòng ở ghép <ArrowRight className="h-3.5 w-3.5" />
-            </span>
+            <div className="relative aspect-[16/9] overflow-hidden bg-[var(--color-jade-100)]">
+              <img
+                src="./assets/graphics/promo-room-share.png"
+                alt="Ở ghép phòng đôi — Chia đôi chi phí"
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+              <span className="absolute left-3 top-3 rounded-full bg-[#1C4D46]/90 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-xs">
+                TIẾT KIỆM 50%
+              </span>
+            </div>
+            <div className="flex flex-1 flex-col justify-between p-5">
+              <div>
+                <h3 className="font-display text-base font-bold text-[var(--color-ink-900)] sm:text-lg">
+                  Ở ghép phòng đôi — Chia đôi chi phí
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--color-ink-700)]">
+                  Phòng 600.000đ/đêm ở 2 đêm chỉ còn 600.000đ/người với 2 giường đơn tách biệt.
+                </p>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[var(--color-jade-700)] group-hover:underline">
+                Tìm phòng ở ghép <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </div>
           </Link>
 
           <Link
-            to="/dat-ve?tab=flight"
-            className="group relative overflow-hidden rounded-2xl border border-[var(--color-sky-300)] bg-gradient-to-br from-[#1E4B6D] to-[#2B648F] p-5 text-white shadow-sm transition-transform hover:-translate-y-0.5"
+            to="/dat-ve?tab=taxi"
+            className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:border-[var(--color-sky-500)] hover:shadow-md"
           >
-            <span className="inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold">
-              VÉ MÁY BAY · TÀU HỎA · XE
-            </span>
-            <h3 className="font-display mt-3 text-lg font-bold">
-              Đặt vé cùng chuyến & chia xe trung chuyển
-            </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-white/85">
-              Xem trước số thành viên cùng chuyến bay hoặc khoang tàu để đi chung về điểm hẹn.
-            </p>
-            <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#CBE6FA] group-hover:underline">
-              Đặt vé đối tác <ArrowRight className="h-3.5 w-3.5" />
-            </span>
+            <div className="relative aspect-[16/9] overflow-hidden bg-[var(--color-sky-100)]">
+              <img
+                src="./assets/graphics/promo-transport-share.png"
+                alt="Đặt vé cùng chuyến & chia xe trung chuyển"
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+              <span className="absolute left-3 top-3 rounded-full bg-[#1E4B6D]/90 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-xs">
+                MÁY BAY · TÀU · TAXI GHÉP
+              </span>
+            </div>
+            <div className="flex flex-1 flex-col justify-between p-5">
+              <div>
+                <h3 className="font-display text-base font-bold text-[var(--color-ink-900)] sm:text-lg">
+                  Đặt vé cùng chuyến & chia xe trung chuyển
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--color-ink-700)]">
+                  Xem trước số thành viên cùng chuyến bay hoặc khoang tàu để ghép taxi về điểm hẹn.
+                </p>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[var(--color-sky-700)] group-hover:underline">
+                Đặt vé & taxi ghép <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </div>
           </Link>
 
           <Link
             to="/khan-cap"
-            className="group relative overflow-hidden rounded-2xl border border-[var(--color-cream-200)] bg-gradient-to-br from-[#344A53] to-[#1D3239] p-5 text-white shadow-sm transition-transform hover:-translate-y-0.5"
+            className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:border-[var(--color-sos-600)]/45 hover:shadow-md"
           >
-            <span className="inline-block rounded-full bg-[#E12D2D] px-2.5 py-0.5 text-[11px] font-bold">
-              AN TOÀN CHUYẾN ĐI
-            </span>
-            <h3 className="font-display mt-3 text-lg font-bold">
-              Gói bảo vệ SOS Premium 50.000đ/ngày
-            </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-white/85">
-              Mở khóa nút SOS một chạm, bản đồ điểm an toàn gần nhất và xác nhận “Tôi đã đến nơi”.
-            </p>
-            <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#FDE68A] group-hover:underline">
-              Tìm hiểu gói Premium <ArrowRight className="h-3.5 w-3.5" />
-            </span>
+            <div className="relative aspect-[16/9] overflow-hidden bg-[var(--color-cream-100)]">
+              <img
+                src="./assets/graphics/promo-safety-sos.png"
+                alt="Gói bảo vệ SOS Premium 50.000đ/ngày"
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+              <span className="absolute left-3 top-3 rounded-full bg-[#C83E3E]/95 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-xs">
+                AN TOÀN CHUYẾN ĐI
+              </span>
+            </div>
+            <div className="flex flex-1 flex-col justify-between p-5">
+              <div>
+                <h3 className="font-display text-base font-bold text-[var(--color-ink-900)] sm:text-lg">
+                  Gói bảo vệ SOS Premium 50.000đ/ngày
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--color-ink-700)]">
+                  Mở khóa nút SOS một chạm, bản đồ điểm an toàn gần nhất và xác nhận “Tôi đã đến nơi”.
+                </p>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[var(--color-sos-600)] group-hover:underline">
+                Tìm hiểu gói Premium <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </div>
           </Link>
         </div>
       </section>
