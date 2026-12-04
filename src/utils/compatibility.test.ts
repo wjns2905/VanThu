@@ -2,7 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { calculateCompatibility, formatVND } from './compatibility';
 import { FEATURED_TOURS } from '../data/tours';
 import { HERITAGE_ITINERARIES } from '../data/itineraries';
-import { PARTNER_HOTELS, PARTNER_TICKETS, TRAVEL_PARTNERS } from '../data/bookings';
+import {
+  PARTNER_ATTRACTIONS,
+  PARTNER_DINING,
+  PARTNER_HOTELS,
+  PARTNER_TAXIS,
+  PARTNER_TICKETS,
+  TRAVEL_PARTNERS,
+} from '../data/bookings';
 
 describe('calculateCompatibility', () => {
   it('returns maximum score (99) when all four expectations match identically', () => {
@@ -65,11 +72,14 @@ describe('PDF specification data integrity', () => {
     ).toHaveLength(4);
   });
 
-  it('includes travel partner tickets and 50%-split hotel stays', () => {
-    expect(TRAVEL_PARTNERS.length).toBeGreaterThanOrEqual(6);
+  it('includes travel partner tickets, taxis, dining, attractions, and 50%-split stays', () => {
+    expect(TRAVEL_PARTNERS.length).toBeGreaterThanOrEqual(25);
     expect(PARTNER_TICKETS.some((t) => t.kind === 'flight')).toBe(true);
     expect(PARTNER_TICKETS.some((t) => t.kind === 'train')).toBe(true);
     expect(PARTNER_TICKETS.some((t) => t.kind === 'bus')).toBe(true);
+    expect(PARTNER_TAXIS.length).toBeGreaterThanOrEqual(6);
+    expect(PARTNER_DINING.length).toBeGreaterThanOrEqual(5);
+    expect(PARTNER_ATTRACTIONS.length).toBeGreaterThanOrEqual(5);
     PARTNER_HOTELS.forEach((h) => {
       expect(h.sharedPricePerNight).toBe(Math.round(h.fullRoomPricePerNight / 2));
     });

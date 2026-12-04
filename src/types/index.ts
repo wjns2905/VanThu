@@ -129,18 +129,59 @@ export interface UserReview {
   createdAt: string;
 }
 
+export type PartnerBadgeId =
+  | 'vietnam-airlines'
+  | 'vietjet'
+  | 'bamboo'
+  | 'vietravel-air'
+  | 'dsvn'
+  | 'laman-express'
+  | 'futa'
+  | 'sao-viet'
+  | 'thanh-buoi'
+  | 'xanh-sm'
+  | 'grab'
+  | 'mai-linh'
+  | 'vinasun'
+  | 'be-car'
+  | 'lado-taxi'
+  | 'vinpearl'
+  | 'muong-thanh'
+  | 'flamingo'
+  | 'silk-path'
+  | 'fusion'
+  | 'madame-lan'
+  | 'huong-lien'
+  | 'nhu-ngoc'
+  | 'ba-buoi'
+  | 'cong-caphe'
+  | 'sun-world'
+  | 'vinwonders'
+  | 'ky-uc-hoi-an'
+  | 'tinh-hoa-bac-bo';
+
+export type PartnerCategory =
+  | 'Hàng không'
+  | 'Tàu hỏa & Xe khách'
+  | 'Taxi & Xe ghép'
+  | 'Khách sạn & Resort'
+  | 'Homestay'
+  | 'Nhà hàng & Ẩm thực'
+  | 'Khu vui chơi & Show';
+
+export interface TravelPartnerInfo {
+  id: PartnerBadgeId;
+  name: string;
+  category: PartnerCategory;
+  perk: string;
+}
+
 export type TransportKind = 'flight' | 'train' | 'bus';
 
 export interface PartnerOffer {
   id: string;
   kind: TransportKind;
-  partnerId:
-    | 'vietnam-airlines'
-    | 'vietjet'
-    | 'bamboo'
-    | 'dsvn'
-    | 'futa'
-    | 'sao-viet';
+  partnerId: PartnerBadgeId;
   partnerName: string;
   code: string;
   from: string;
@@ -155,8 +196,25 @@ export interface PartnerOffer {
   amenities: string[];
 }
 
+export interface TaxiOffer {
+  id: string;
+  partnerId: PartnerBadgeId;
+  partnerName: string;
+  vehicleType: string;
+  route: string;
+  city: string;
+  duration: string;
+  fullRidePrice: number;
+  splitSeats: number;
+  perPersonPrice: number;
+  companionsWaiting: number;
+  features: string[];
+}
+
 export interface HotelStay {
   id: string;
+  stayType: 'Homestay' | 'Khách sạn' | 'Resort';
+  partnerName: string;
   name: string;
   destination: string;
   address: string;
@@ -171,6 +229,41 @@ export interface HotelStay {
   roomType: string;
 }
 
+export interface DiningOffer {
+  id: string;
+  partnerId: PartnerBadgeId;
+  partnerName: string;
+  restaurantName: string;
+  destination: string;
+  cuisine: string;
+  address: string;
+  image: string;
+  rating: number;
+  reviewCount: number;
+  originalPrice: number;
+  soloMatePrice: number;
+  comboTitle: string;
+  soloFriendlyNote: string;
+  tags: string[];
+}
+
+export interface AttractionOffer {
+  id: string;
+  partnerId: PartnerBadgeId;
+  partnerName: string;
+  title: string;
+  destination: string;
+  category: 'Công viên giải trí' | 'Cáp treo & Thắng cảnh' | 'Show thực cảnh' | 'Làng nghề & Trải nghiệm';
+  image: string;
+  rating: number;
+  reviewCount: number;
+  originalPrice: number;
+  soloMatePrice: number;
+  openHours: string;
+  companionsGoing: number;
+  highlights: string[];
+}
+
 export interface BookingItem {
   id: string;
   bookingCode: string;
@@ -179,7 +272,10 @@ export interface BookingItem {
     | 'Vé máy bay'
     | 'Vé tàu hỏa'
     | 'Vé xe khách'
-    | 'Phòng ở ghép';
+    | 'Taxi ghép chuyến'
+    | 'Khách sạn & Homestay'
+    | 'Nhà hàng & Ẩm thực'
+    | 'Vé khu vui chơi';
   title: string;
   subtitle: string;
   partnerName: string;

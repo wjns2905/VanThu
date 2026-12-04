@@ -6,7 +6,9 @@ import {
   Train,
   BedDouble,
   Compass,
-  Landmark,
+  CarTaxiFront,
+  Utensils,
+  FerrisWheel,
   Search,
   MapPin,
   Calendar,
@@ -21,13 +23,18 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { FEATURED_TOURS } from '../data/tours';
-import { DESTINATIONS_SHOWCASE, TRAVEL_PARTNERS } from '../data/bookings';
+import {
+  DESTINATIONS_SHOWCASE,
+  PARTNER_ATTRACTIONS,
+  PARTNER_DINING,
+  TRAVEL_PARTNERS,
+} from '../data/bookings';
 import { INITIAL_REVIEWS } from '../data/reviews';
 import { formatVND } from '../utils/compatibility';
 import { VerifiedBadge } from '../components/Badges';
 import { PartnerLogo } from '../components/PartnerLogo';
 
-type SearchTab = 'tour' | 'flight' | 'train' | 'hotel' | 'heritage';
+type SearchTab = 'tour' | 'flight' | 'train' | 'taxi' | 'hotel' | 'dining' | 'attraction';
 
 const HOW_IT_WORKS = [
   {
@@ -87,19 +94,15 @@ export function HomePage() {
   const [departDate, setDepartDate] = useState('');
   const [travelStyle, setTravelStyle] = useState('');
 
+  const [partnerCategory, setPartnerCategory] = useState<string>('Tất cả');
+
   const handleHeroSearch = (e: React.FormEvent) => {
     e.preventDefault();
     const q = encodeURIComponent(queryText.trim());
     if (searchTab === 'tour') {
       navigate(`/ghep-keo${q ? `?tour=${q}` : ''}`);
-    } else if (searchTab === 'heritage') {
-      navigate('/goi-y-lich-trinh');
-    } else if (searchTab === 'flight') {
-      navigate(`/dat-ve?tab=flight${q ? `&q=${q}` : ''}`);
-    } else if (searchTab === 'train') {
-      navigate(`/dat-ve?tab=train${q ? `&q=${q}` : ''}`);
     } else {
-      navigate(`/dat-ve?tab=hotel${q ? `&q=${q}` : ''}`);
+      navigate(`/dat-ve?tab=${searchTab}${q ? `&q=${q}` : ''}`);
     }
   };
 
@@ -156,11 +159,13 @@ export function HomePage() {
               className="flex overflow-x-auto border-b border-[var(--border-subtle)] bg-[#F8FAFB] px-2 pt-2 sm:justify-center sm:gap-1"
             >
               {[
-                { id: 'tour', label: 'Tìm bạn ghép chuyến', icon: Users },
+                { id: 'tour', label: 'Ghép chuyến', icon: Users },
                 { id: 'flight', label: 'Vé máy bay', icon: Plane },
-                { id: 'train', label: 'Tàu hỏa & Xe', icon: Train },
-                { id: 'hotel', label: 'Phòng ở ghép -50%', icon: BedDouble },
-                { id: 'heritage', label: 'Lịch trình di sản', icon: Landmark },
+                { id: 'train', label: 'Tàu & Xe khách', icon: Train },
+                { id: 'taxi', label: 'Taxi ghép', icon: CarTaxiFront },
+                { id: 'hotel', label: 'Khách sạn & Homestay', icon: BedDouble },
+                { id: 'dining', label: 'Ăn uống', icon: Utensils },
+                { id: 'attraction', label: 'Khu vui chơi', icon: FerrisWheel },
               ].map((t) => {
                 const Icon = t.icon;
                 const active = searchTab === t.id;
@@ -200,7 +205,13 @@ export function HomePage() {
                       ? 'Nhập điểm bay (VD: Phú Quốc, Đà Nẵng, Đà Lạt...)'
                       : searchTab === 'train'
                         ? 'Tuyến tàu / xe (VD: Hà Nội, Huế, Sapa, Đà Lạt...)'
-                        : 'Bạn muốn đi đâu? (Tà Xùa, Hà Giang, Phú Quốc...)'
+                        : searchTab === 'taxi'
+                          ? 'Tuyến taxi sân bay / điểm đến (VD: Nội Bài, Đà Nẵng, Phú Quốc...)'
+                          : searchTab === 'dining'
+                            ? 'Tìm nhà hàng, đặc sản (VD: Đà Nẵng, Đà Lạt, Hội An...)'
+                            : searchTab === 'attraction'
+                              ? 'Tìm khu vui chơi, cáp treo, show (VD: Bà Nà, VinWonders...)'
+                              : 'Bạn muốn đi đâu? (Tà Xùa, Hà Giang, Phú Quốc...)'
                   }
                   className="w-full rounded-xl border border-[var(--border-subtle)] bg-[#F8FAFB] py-3 pl-10 pr-3 text-sm font-medium text-[var(--color-ink-900)]"
                 />
@@ -247,19 +258,48 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* PARTNER ECOSYSTEM STRIP */}
+      {/* PARTNER ECOSYSTEM STRIP (29+ PARTNERS BY CATEGORY) */}
       <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border-subtle)] bg-white px-5 py-4 shadow-xs">
-          <div>
-            <p className="font-display text-xs font-bold uppercase tracking-wider text-[var(--color-ink-500)]">
-              Đối tác vận chuyển & lưu trú liên kết
-            </p>
-            <p className="mt-0.5 text-xs text-[var(--color-ink-700)]">
-              Đặt vé trực tiếp, đồng bộ lịch trình cùng bạn đồng hành
-            </p>
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-white p-5 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3.5">
+            <div>
+              <p className="font-display text-sm font-bold text-[var(--color-ink-900)]">
+                Hệ sinh thái {TRAVEL_PARTNERS.length} đối tác du lịch liên kết toàn quốc
+              </p>
+              <p className="mt-0.5 text-xs text-[var(--color-ink-500)]">
+                Hàng không · Tàu xe · Taxi ghép chuyến · Khách sạn & Homestay · Nhà hàng · Khu vui chơi
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {[
+                'Tất cả',
+                'Hàng không',
+                'Tàu hỏa & Xe khách',
+                'Taxi & Xe ghép',
+                'Khách sạn & Resort',
+                'Nhà hàng & Ẩm thực',
+                'Khu vui chơi & Show',
+              ].map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setPartnerCategory(cat)}
+                  className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
+                    partnerCategory === cat
+                      ? 'bg-[var(--color-sky-700)] text-white'
+                      : 'bg-[#F8FAFB] text-[var(--color-ink-700)] hover:bg-[var(--color-jade-100)]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            {TRAVEL_PARTNERS.map((p) => (
+
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            {TRAVEL_PARTNERS.filter(
+              (p) => partnerCategory === 'Tất cả' || p.category === partnerCategory,
+            ).map((p) => (
               <Link
                 key={p.id}
                 to="/dat-ve"
@@ -267,9 +307,14 @@ export function HomePage() {
                 className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[#F8FAFB] px-2.5 py-1.5 transition-colors hover:border-[var(--color-sky-500)] hover:bg-white"
               >
                 <PartnerLogo partnerId={p.id} size="sm" />
-                <span className="hidden text-xs font-semibold text-[var(--color-ink-900)] sm:inline">
-                  {p.name}
-                </span>
+                <div className="text-left">
+                  <span className="block text-xs font-bold text-[var(--color-ink-900)]">
+                    {p.name}
+                  </span>
+                  <span className="block text-[10px] text-[var(--color-ink-500)]">
+                    {p.perk}
+                  </span>
+                </div>
               </Link>
             ))}
           </div>
@@ -501,6 +546,106 @@ export function HomePage() {
                 </div>
               </div>
             </article>
+          ))}
+        </div>
+      </section>
+
+      {/* DINING & THEME PARKS QUICK SHOWCASE */}
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-sky-800)]">
+              Ăn uống & Khu vui chơi đối tác
+            </span>
+            <h2 className="font-display mt-1 text-xl font-bold text-[var(--color-ink-900)] sm:text-2xl">
+              Trải nghiệm ẩm thực địa phương & vé vui chơi ưu đãi
+            </h2>
+          </div>
+          <Link
+            to="/dat-ve?tab=attraction"
+            className="text-xs font-bold text-[var(--color-sky-800)] hover:underline sm:text-sm"
+          >
+            Xem tất cả nhà hàng & vé vui chơi →
+          </Link>
+        </div>
+
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {PARTNER_ATTRACTIONS.slice(0, 2).map((att) => (
+            <Link
+              key={att.id}
+              to="/dat-ve?tab=attraction"
+              className="group overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <img
+                  src={att.image}
+                  alt={att.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <span className="absolute left-2.5 top-2.5 rounded-lg bg-white/95 px-2 py-0.5 text-[10px] font-bold text-[var(--color-ink-900)]">
+                  {att.category}
+                </span>
+              </div>
+              <div className="p-4">
+                <div className="flex items-center gap-2">
+                  <PartnerLogo partnerId={att.partnerId} size="sm" />
+                  <span className="text-xs font-semibold text-[var(--color-ink-500)]">
+                    {att.destination}
+                  </span>
+                </div>
+                <h3 className="font-display mt-2 line-clamp-2 text-sm font-bold text-[var(--color-ink-900)]">
+                  {att.title}
+                </h3>
+                <div className="mt-2.5 flex items-baseline gap-2">
+                  <span className="font-display text-base font-extrabold tabular-nums text-[#E12D2D]">
+                    {formatVND(att.soloMatePrice)}
+                  </span>
+                  <span className="text-xs tabular-nums text-[var(--color-ink-500)] line-through">
+                    {formatVND(att.originalPrice)}
+                  </span>
+                </div>
+              </div>
+            </Link>
+          ))}
+
+          {PARTNER_DINING.slice(0, 2).map((din) => (
+            <Link
+              key={din.id}
+              to="/dat-ve?tab=dining"
+              className="group overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <img
+                  src={din.image}
+                  alt={din.restaurantName}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <span className="absolute left-2.5 top-2.5 rounded-lg bg-white/95 px-2 py-0.5 text-[10px] font-bold text-[var(--color-jade-900)]">
+                  Ẩm thực đối tác
+                </span>
+              </div>
+              <div className="p-4">
+                <div className="flex items-center gap-2">
+                  <PartnerLogo partnerId={din.partnerId} size="sm" />
+                  <span className="text-xs font-semibold text-[var(--color-ink-500)]">
+                    {din.destination}
+                  </span>
+                </div>
+                <h3 className="font-display mt-2 line-clamp-2 text-sm font-bold text-[var(--color-ink-900)]">
+                  {din.restaurantName}
+                </h3>
+                <div className="mt-2.5 flex items-baseline gap-2">
+                  <span className="font-display text-base font-extrabold tabular-nums text-[#E12D2D]">
+                    {formatVND(din.soloMatePrice)}
+                  </span>
+                  <span className="text-xs tabular-nums text-[var(--color-ink-500)] line-through">
+                    {formatVND(din.originalPrice)}
+                  </span>
+                </div>
+              </div>
+            </Link>
           ))}
         </div>
       </section>
