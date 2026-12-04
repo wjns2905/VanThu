@@ -112,8 +112,8 @@ export function HomePage() {
       <section className="relative">
         <div className="relative min-h-[340px] w-full overflow-hidden bg-[#17363F] sm:min-h-[390px]">
           <img
-            src="./assets/tours/tour-ha-giang.jpg"
-            alt="Cảnh sắc núi non Việt Nam — SoloMate"
+            src="./assets/hero/hero-banner-real.jpg"
+            alt="Cảnh sắc biển đảo Việt Nam — SoloMate"
             className="absolute inset-0 h-full w-full object-cover opacity-55"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0E272E]/75 via-[#17363F]/65 to-[#0E272E]/85" />

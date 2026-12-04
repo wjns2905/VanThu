@@ -604,10 +604,21 @@ export function BookingHubPage() {
                     return (
                       <article
                         key={taxi.id}
-                        className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-white p-5 shadow-xs transition-shadow hover:shadow-md"
+                        className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-white shadow-xs transition-shadow hover:shadow-md"
                       >
                         <div>
-                          <div className="flex items-start justify-between gap-3">
+                          <div className="relative h-40 overflow-hidden bg-[#F8FAFB]">
+                            <img
+                              src={taxi.image}
+                              alt={`${taxi.partnerName} — ${taxi.vehicleType}`}
+                              loading="lazy"
+                              className="h-full w-full object-cover"
+                            />
+                            <span className="absolute right-3 top-3 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-[var(--color-jade-900)] shadow-xs">
+                              {taxi.city}
+                            </span>
+                          </div>
+                          <div className="p-5 pb-0">
                             <div className="flex items-center gap-3">
                               <PartnerLogo partnerId={taxi.partnerId} />
                               <div>
@@ -619,32 +630,29 @@ export function BookingHubPage() {
                                 </p>
                               </div>
                             </div>
-                            <span className="rounded-full bg-[var(--color-jade-100)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--color-jade-900)]">
-                              {taxi.city}
-                            </span>
-                          </div>
 
-                          <p className="mt-3 font-display text-sm font-bold text-[var(--color-ink-900)]">
-                            {taxi.route}
-                          </p>
-                          <p className="mt-1 text-xs text-[var(--color-ink-700)]">
-                            Thời gian: {taxi.duration} · Đang có{' '}
-                            <strong>{taxi.companionsWaiting} bạn</strong> chờ ghép xe
-                          </p>
+                            <p className="mt-3 font-display text-sm font-bold text-[var(--color-ink-900)]">
+                              {taxi.route}
+                            </p>
+                            <p className="mt-1 text-xs text-[var(--color-ink-700)]">
+                              Thời gian: {taxi.duration} · Đang có{' '}
+                              <strong>{taxi.companionsWaiting} bạn</strong> chờ ghép xe
+                            </p>
 
-                          <div className="mt-3 flex flex-wrap gap-1.5">
-                            {taxi.features.map((f) => (
-                              <span
-                                key={f}
-                                className="rounded-md bg-[var(--color-cream-100)] px-2 py-0.5 text-[11px] text-[var(--color-ink-700)]"
-                              >
-                                {f}
-                              </span>
-                            ))}
+                            <div className="mt-3 flex flex-wrap gap-1.5">
+                              {taxi.features.map((f) => (
+                                <span
+                                  key={f}
+                                  className="rounded-md bg-[var(--color-cream-100)] px-2 py-0.5 text-[11px] text-[var(--color-ink-700)]"
+                                >
+                                  {f}
+                                </span>
+                              ))}
+                            </div>
                           </div>
                         </div>
 
-                        <div className="mt-4 border-t border-[var(--border-subtle)] pt-3.5">
+                        <div className="m-5 mb-5 mt-4 border-t border-[var(--border-subtle)] pt-3.5">
                           <div className="grid grid-cols-2 gap-2 text-xs">
                             <button
                               type="button"

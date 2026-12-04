@@ -204,6 +204,7 @@ export interface TaxiOffer {
   route: string;
   city: string;
   duration: string;
+  image: string;
   fullRidePrice: number;
   splitSeats: number;
   perPersonPrice: number;
