@@ -7,33 +7,35 @@ import {
   Coins,
   UserCheck,
   AlertTriangle,
+  Ticket,
 } from 'lucide-react';
 import { useAppState } from '../context/AppStateContext';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Trang chủ' },
   { to: '/ghep-keo', label: 'Thẻ ghép kèo' },
+  { to: '/dat-ve', label: 'Đặt vé & Lưu trú' },
   { to: '/goi-y-lich-trinh', label: 'Gợi ý lịch trình' },
-  { to: '/khan-cap', label: 'Khẩn cấp (Premium)' },
+  { to: '/khan-cap', label: 'Khẩn cấp' },
   { to: '/review', label: 'Review' },
 ];
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { user } = useAppState();
+  const { user, bookings, setBookingsDrawerOpen } = useAppState();
   const isVerified = user.isLoggedIn && user.cccdVerified && user.phoneOtpVerified;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-white/95 shadow-xs backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="flex items-center gap-2.5 rounded-xl py-1 pr-2 transition-opacity hover:opacity-90"
+          className="flex shrink-0 items-center gap-2.5 rounded-xl py-0.5 pr-2 transition-opacity hover:opacity-90"
         >
           <img
             src="./assets/brand/logo-solomate.png"
             alt="SoloMate — Solo Travel Community"
-            className="h-11 w-auto rounded-lg object-contain"
+            className="h-10 w-auto rounded-lg object-contain"
           />
           <div className="hidden sm:block">
             <span className="font-display block text-base font-bold tracking-tight text-[var(--color-ink-900)]">
@@ -48,7 +50,7 @@ export function Navbar() {
         {/* Desktop Nav */}
         <nav
           aria-label="Thanh điều hướng chính"
-          className="hidden items-center gap-1 lg:flex"
+          className="hidden items-center gap-0.5 lg:flex"
         >
           {NAV_ITEMS.map((item) => (
             <NavLink
@@ -56,15 +58,15 @@ export function Navbar() {
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) =>
-                `rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                `whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-semibold transition-colors xl:px-3 ${
                   isActive
-                    ? 'bg-[var(--color-jade-100)] text-[var(--color-jade-900)] font-semibold'
+                    ? 'bg-[var(--color-jade-100)] text-[var(--color-jade-900)]'
                     : 'text-[var(--color-ink-700)] hover:bg-[var(--color-cream-100)] hover:text-[var(--color-ink-900)]'
                 }`
               }
             >
               {item.to === '/khan-cap' ? (
-                <span className="inline-flex items-center gap-1.5">
+                <span className="inline-flex items-center gap-1">
                   <AlertTriangle className="h-3.5 w-3.5 text-[var(--color-sos-600)]" />
                   {item.label}
                 </span>
@@ -76,22 +78,36 @@ export function Navbar() {
         </nav>
 
         {/* Right Actions */}
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden shrink-0 items-center gap-2 lg:flex">
+          <button
+            type="button"
+            onClick={() => setBookingsDrawerOpen(true)}
+            className="relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border-subtle)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--color-ink-900)] transition-colors hover:bg-[var(--color-cream-100)]"
+          >
+            <Ticket className="h-4 w-4 shrink-0 text-[var(--color-sky-700)]" />
+            <span>Đặt chỗ</span>
+            {bookings.length > 0 && (
+              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--color-jade-700)] px-1 text-[10px] font-bold text-white">
+                {bookings.length}
+              </span>
+            )}
+          </button>
+
           <Link
             to="/review"
-            title="Xu tích luỹ đổi ưu đãi Premium"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-amber-100)] bg-[var(--color-amber-100)]/70 px-3 py-1.5 text-xs font-semibold text-[var(--color-amber-600)]"
+            title="Xu tích luỹ đổi ưu đãi"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[var(--color-amber-100)] bg-[var(--color-amber-100)]/70 px-2.5 py-1.5 text-xs font-bold text-[var(--color-amber-600)]"
           >
-            <Coins className="h-3.5 w-3.5" />
+            <Coins className="h-3.5 w-3.5 shrink-0" />
             <span>{user.coins} xu</span>
           </Link>
 
           <Link
             to="/auth"
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-bold transition-all ${
               user.isLoggedIn
                 ? 'border border-[var(--color-jade-300)] bg-white text-[var(--color-jade-900)] hover:bg-[var(--color-jade-100)]'
-                : 'bg-[var(--color-jade-700)] text-white hover:bg-[var(--color-jade-900)]'
+                : 'bg-[var(--color-sky-700)] text-white hover:bg-[var(--color-sky-800)]'
             }`}
           >
             {user.isLoggedIn ? (
@@ -103,7 +119,7 @@ export function Navbar() {
                 )}
                 <span>{user.username}</span>
                 {isVerified && (
-                  <span className="rounded-full bg-[var(--color-jade-100)] px-2 py-0.5 text-[11px] font-bold text-[var(--color-jade-700)]">
+                  <span className="rounded-full bg-[var(--color-jade-100)] px-2 py-0.5 text-[10px] font-bold text-[var(--color-jade-700)]">
                     Đã xác thực
                   </span>
                 )}
@@ -114,22 +130,38 @@ export function Navbar() {
           </Link>
         </div>
 
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label={mobileOpen ? 'Đóng menu' : 'Mở menu'}
-          aria-expanded={mobileOpen}
-          className="inline-flex items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-white p-2.5 text-[var(--color-ink-900)] lg:hidden"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        {/* Mobile Actions */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <button
+            type="button"
+            aria-label="Đơn đặt chỗ"
+            onClick={() => setBookingsDrawerOpen(true)}
+            className="relative inline-flex items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-white p-2 text-[var(--color-ink-900)]"
+          >
+            <Ticket className="h-5 w-5 text-[var(--color-sky-700)]" />
+            {bookings.length > 0 && (
+              <span className="absolute -right-1 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--color-jade-700)] px-1 text-[10px] font-bold text-white">
+                {bookings.length}
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? 'Đóng menu' : 'Mở menu'}
+            aria-expanded={mobileOpen}
+            className="inline-flex items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-white p-2 text-[var(--color-ink-900)]"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-4 lg:hidden">
-          <nav className="flex flex-col gap-1.5" aria-label="Menu di động">
+        <div className="border-t border-[var(--border-subtle)] bg-white px-4 py-4 lg:hidden">
+          <nav className="flex flex-col gap-1" aria-label="Menu di động">
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
@@ -137,9 +169,9 @@ export function Navbar() {
                 end={item.to === '/'}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `rounded-xl px-4 py-2.5 text-sm font-medium ${
+                  `rounded-xl px-4 py-2.5 text-sm font-semibold ${
                     isActive
-                      ? 'bg-[var(--color-jade-100)] font-semibold text-[var(--color-jade-900)]'
+                      ? 'bg-[var(--color-jade-100)] text-[var(--color-jade-900)]'
                       : 'text-[var(--color-ink-700)] hover:bg-[var(--color-cream-100)]'
                   }`
                 }
@@ -148,7 +180,7 @@ export function Navbar() {
               </NavLink>
             ))}
             <div className="mt-2 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-amber-100)] px-3 py-1.5 text-xs font-semibold text-[var(--color-amber-600)]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-amber-100)] px-3 py-1.5 text-xs font-bold text-[var(--color-amber-600)]">
                 <Coins className="h-3.5 w-3.5" /> {user.coins} xu
               </span>
               <Link

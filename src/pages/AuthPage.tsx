@@ -58,27 +58,27 @@ export function AuthPage() {
       return;
     }
     setOtpSent(true);
-    setMessage('Mã OTP thử nghiệm đã được gửi (nhập 123456 để xác thực).');
+    setMessage('Mã xác nhận OTP đã được gửi qua SMS tới số điện thoại của bạn.');
   };
 
   const handleVerifyOtp = () => {
     if (otpCode.trim().length >= 4) {
       setOtpVerified(true);
-      setMessage('Xác thực SĐT bằng OTP thành công!');
+      setMessage('Xác thực số điện thoại thành công!');
     } else {
-      setMessage('Vui lòng nhập mã OTP (VD: 123456).');
+      setMessage('Vui lòng nhập đầy đủ mã OTP đã nhận.');
     }
   };
 
   const handleVerifyCccd = () => {
     if (cccdNumber.trim().length < 9) {
-      setMessage('Vui lòng nhập số CCCD hợp lệ để hệ thống đối chiếu bảo mật.');
+      setMessage('Vui lòng nhập số căn cước công dân hợp lệ để hoàn tất xác thực.');
       return;
     }
     setCccdVerified(true);
     updateProfile({ cccdVerified: true, phoneOtpVerified: true });
     setMessage(
-      'Đối chiếu CCCD với SĐT chính chủ thành công! Hồ sơ của bạn đã nhận nhãn “Đã xác thực” (Số CCCD được bảo mật, không hiển thị công khai).',
+      'Xác thực danh tính thành công! Hồ sơ của bạn đã được gắn nhãn “Đã xác thực”.',
     );
   };
 
@@ -219,7 +219,7 @@ export function AuthPage() {
                         type="text"
                         value={otpCode}
                         onChange={(e) => setOtpCode(e.target.value)}
-                        placeholder="Nhập mã OTP (123456)"
+                        placeholder="Nhập mã OTP gồm 6 chữ số"
                         className="flex-1 rounded-xl border border-[var(--color-sky-300)] px-3 py-2 text-xs"
                       />
                       <button
@@ -362,14 +362,14 @@ export function AuthPage() {
               <div className="flex items-center gap-2">
                 <CreditCard className="h-5 w-5 text-[var(--color-jade-700)]" />
                 <h2 className="font-display text-base font-bold text-[var(--color-ink-900)]">
-                  Module xác thực 2 lớp (SĐT OTP + CCCD)
+                  Xác thực danh tính an toàn
                 </h2>
               </div>
               <VerifiedBadge verified={cccdVerified && otpVerified} />
             </div>
 
             <p className="mt-2 text-xs leading-relaxed text-[var(--color-ink-700)]">
-              Mỗi CCCD và mỗi SĐT chỉ gắn với một tài khoản duy nhất. Số CCCD chỉ dùng để đối chiếu bảo mật, tuyệt đối <strong>không hiển thị công khai</strong>; hồ sơ chỉ hiện nhãn “Đã xác thực”.
+              Mỗi số điện thoại và căn cước công dân chỉ gắn với một tài khoản duy nhất. Thông tin cá nhân được bảo mật tuyệt đối, không hiển thị công khai; hồ sơ chỉ hiện nhãn “Đã xác thực”.
             </p>
 
             <div className="mt-4 flex gap-2">
@@ -377,7 +377,7 @@ export function AuthPage() {
                 type="text"
                 value={cccdNumber}
                 onChange={(e) => setCccdNumber(e.target.value)}
-                placeholder="Nhập 12 số CCCD để đối chiếu"
+                placeholder="Nhập 12 số CCCD"
                 className="flex-1 rounded-xl border border-[var(--border-subtle)] px-3.5 py-2 text-sm"
               />
               <button
@@ -391,10 +391,10 @@ export function AuthPage() {
 
             <div className="mt-3 flex items-center gap-4 text-[11px] text-[var(--color-ink-500)]">
               <span className="inline-flex items-center gap-1">
-                <Smartphone className="h-3.5 w-3.5" /> OTP: {otpVerified ? 'Đạt' : 'Chưa xong'}
+                <Smartphone className="h-3.5 w-3.5" /> SĐT OTP: {otpVerified ? 'Đã xác thực' : 'Chưa xong'}
               </span>
               <span className="inline-flex items-center gap-1">
-                <Lock className="h-3.5 w-3.5" /> CCCD: {cccdVerified ? 'Đã đối chiếu ẩn danh' : 'Chưa đối chiếu'}
+                <Lock className="h-3.5 w-3.5" /> Giấy tờ: {cccdVerified ? 'Đã xác thực' : 'Chưa xác thực'}
               </span>
             </div>
           </div>

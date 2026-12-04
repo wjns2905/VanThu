@@ -12,6 +12,9 @@ export const FEATURED_TOURS: FeaturedTour[] = [
     neededCount: 3,
     ageRange: '20-28',
     estimatedCost: 1800000,
+    soloRoomCost: 2400000,
+    ratingScore: 9.4,
+    reviewCount: 128,
     image: './assets/tours/tour-ta-xua.jpg',
     includedCosts: [
       'Xe giường nằm khứ hồi Hà Nội – Bắc Yên & xe trung chuyển lên Tà Xùa',
@@ -89,6 +92,9 @@ export const FEATURED_TOURS: FeaturedTour[] = [
     neededCount: 4,
     ageRange: '20-30',
     estimatedCost: 2800000,
+    soloRoomCost: 3500000,
+    ratingScore: 9.5,
+    reviewCount: 164,
     image: './assets/tours/tour-ha-giang.jpg',
     includedCosts: [
       'Xe khách khứ hồi + xe máy 110cc/125cc chia cặp xế – ôm',
@@ -161,6 +167,9 @@ export const FEATURED_TOURS: FeaturedTour[] = [
     neededCount: 3,
     ageRange: '22-30',
     estimatedCost: 3900000,
+    soloRoomCost: 5100000,
+    ratingScore: 9.3,
+    reviewCount: 96,
     image: './assets/tours/tour-phu-quoc.jpg',
     includedCosts: [
       '2 đêm resort/bungalow gần biển Bãi Trường (ghép phòng 2 người tiết kiệm 50%)',
@@ -231,6 +240,9 @@ export const FEATURED_TOURS: FeaturedTour[] = [
     neededCount: 2,
     ageRange: '18-27',
     estimatedCost: 2700000,
+    soloRoomCost: 3540000,
+    ratingScore: 9.4,
+    reviewCount: 152,
     image: './assets/tours/tour-da-nang-hoi-an.jpg',
     includedCosts: [
       '2 đêm boutique homestay trung tâm Đà Nẵng & gần phố cổ Hội An (ghép đôi)',
@@ -300,6 +312,9 @@ export const FEATURED_TOURS: FeaturedTour[] = [
     neededCount: 3,
     ageRange: '18-25',
     estimatedCost: 2200000,
+    soloRoomCost: 2800000,
+    ratingScore: 9.6,
+    reviewCount: 215,
     image: './assets/tours/tour-da-lat.jpg',
     includedCosts: [
       '2 đêm villa gỗ giữa đồi thông Đà Lạt (chia phòng đôi tiết kiệm 50%)',

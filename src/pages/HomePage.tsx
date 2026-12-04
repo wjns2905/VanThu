@@ -1,42 +1,54 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
-  ShieldCheck,
+  Plane,
+  Train,
+  BedDouble,
+  Compass,
+  Landmark,
+  Search,
+  MapPin,
+  Calendar,
   Users,
+  ShieldCheck,
   Wallet,
   BellRing,
-  CheckCircle2,
-  SlidersHorizontal,
-  Compass,
   Clock,
+  SlidersHorizontal,
   Star,
-  MapPin,
+  CheckCircle2,
+  Sparkles,
 } from 'lucide-react';
 import { FEATURED_TOURS } from '../data/tours';
+import { DESTINATIONS_SHOWCASE, TRAVEL_PARTNERS } from '../data/bookings';
 import { INITIAL_REVIEWS } from '../data/reviews';
 import { formatVND } from '../utils/compatibility';
 import { VerifiedBadge } from '../components/Badges';
+import { PartnerLogo } from '../components/PartnerLogo';
+
+type SearchTab = 'tour' | 'flight' | 'train' | 'hotel' | 'heritage';
 
 const HOW_IT_WORKS = [
   {
     step: '01',
-    title: 'Đăng ký và xác thực',
-    desc: 'Tạo tài khoản bằng SĐT chính chủ (OTP), trong đó SĐT phải gắn với căn cước công dân để nhận nhãn “Đã xác thực”.',
+    title: 'Đăng ký & xác thực tài khoản',
+    desc: 'Xác thực số điện thoại chính chủ và giấy tờ tùy thân để nhận nhãn “Đã xác thực” trước khi kết nối.',
   },
   {
     step: '02',
-    title: 'Lọc và chọn bạn đồng hành',
-    desc: 'Theo điểm đến, thời gian, độ tuổi, giới tính, ngân sách và phong cách du lịch phù hợp với bạn.',
+    title: 'Lọc bạn đồng hành & đặt vé',
+    desc: 'Tìm người cùng điểm đến, ngày đi, độ tuổi, ngân sách hoặc đặt vé máy bay, tàu xe, phòng ở ghép -50%.',
   },
   {
     step: '03',
-    title: 'Làm quen và chốt nhóm',
-    desc: 'Xem bảng kỳ vọng, độ tương thích, trò chuyện và thống nhất lịch trình trước khi quyết định.',
+    title: 'Thống nhất lịch trình & giờ riêng',
+    desc: 'Xem bảng kỳ vọng, mức độ tương thích và tự cài đặt khung giờ đi chung hoặc hoạt động riêng tư.',
   },
   {
     step: '04',
-    title: 'Lên đường an tâm',
-    desc: 'Chia sẻ chi phí minh bạch, đặt dịch vụ và bật gói bảo hiểm SOS Premium khi cần.',
+    title: 'Lên đường an tâm 24/7',
+    desc: 'Chia sẻ chi phí minh bạch và kích hoạt gói bảo hiểm khẩn cấp SOS khi cần hỗ trợ suốt chuyến đi.',
   },
 ];
 
@@ -49,172 +61,442 @@ const USPS = [
   {
     icon: SlidersHorizontal,
     title: 'Lọc bạn đồng hành theo 6 tiêu chí',
-    desc: 'Điểm đến, thời gian, độ tuổi, giới tính, ngân sách và phong cách du lịch giúp bạn tìm đúng người trước khi kết nối.',
+    desc: 'Điểm đến, thời gian, độ tuổi, giới tính, ngân sách và phong cách du lịch giúp bạn chọn đúng người trước khi đi.',
   },
   {
     icon: Users,
     title: 'Biết rõ nhóm trước khi tham gia',
-    desc: 'Mỗi chuyến hiển thị số người đã có, số người cần thêm, độ tuổi, chi phí dự kiến, điểm đến và độ tương thích với bạn.',
+    desc: 'Hiển thị rõ số thành viên đã tham gia, số chỗ còn trống, độ tuổi, chi phí dự kiến và độ tương thích.',
   },
   {
     icon: ShieldCheck,
     title: 'Thêm lớp an tâm cho mỗi chuyến đi',
-    desc: 'Xem hồ sơ xác thực trước khi kết nối, với gói Premium có nút SOS và gửi xác nhận an toàn cho người thân khi đến nơi.',
+    desc: 'Kiểm tra hồ sơ đã xác thực, dùng nút SOS và gửi thông báo “Tôi đã đến nơi” cho người thân với gói Premium.',
   },
   {
     icon: Clock,
     title: 'Đi chung mà vẫn tự do',
-    desc: 'Tự cài khung giờ đi chung và khung giờ riêng tư, để mỗi người vẫn giữ nhịp của mình.',
+    desc: 'Chủ động tách nhóm vào khung giờ riêng tư để mỗi người luôn giữ nhịp trải nghiệm của riêng mình.',
   },
 ];
 
 export function HomePage() {
-  return (
-    <div>
-      {/* 2.1 & 2.2 HERO SECTION (~35% weight, responsive above-the-fold) */}
-      <section className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--color-cream-50)]">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-14">
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--color-jade-300)] bg-[var(--color-jade-100)] px-3.5 py-1 text-xs font-semibold text-[var(--color-jade-900)]">
-              <Compass className="h-3.5 w-3.5 text-[var(--color-jade-700)]" />
-              <span>SOLO TRAVEL COMMUNITY</span>
-            </div>
+  const navigate = useNavigate();
+  const [searchTab, setSearchTab] = useState<SearchTab>('tour');
+  const [queryText, setQueryText] = useState('');
+  const [departDate, setDepartDate] = useState('');
+  const [travelStyle, setTravelStyle] = useState('');
 
-            <h1 className="font-display mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[var(--color-ink-900)] sm:text-4xl lg:text-5xl">
+  const handleHeroSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = encodeURIComponent(queryText.trim());
+    if (searchTab === 'tour') {
+      navigate(`/ghep-keo${q ? `?tour=${q}` : ''}`);
+    } else if (searchTab === 'heritage') {
+      navigate('/goi-y-lich-trinh');
+    } else if (searchTab === 'flight') {
+      navigate(`/dat-ve?tab=flight${q ? `&q=${q}` : ''}`);
+    } else if (searchTab === 'train') {
+      navigate(`/dat-ve?tab=train${q ? `&q=${q}` : ''}`);
+    } else {
+      navigate(`/dat-ve?tab=hotel${q ? `&q=${q}` : ''}`);
+    }
+  };
+
+  return (
+    <div className="bg-[#F8FAFB]">
+      {/* AGODA-STYLE HERO BANNER + OVERLAPPING MULTI-TAB SEARCH */}
+      <section className="relative">
+        <div className="relative min-h-[340px] w-full overflow-hidden bg-[#17363F] sm:min-h-[390px]">
+          <img
+            src="./assets/tours/tour-ha-giang.jpg"
+            alt="Cảnh sắc núi non Việt Nam — SoloMate"
+            className="absolute inset-0 h-full w-full object-cover opacity-55"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0E272E]/75 via-[#17363F]/65 to-[#0E272E]/85" />
+
+          <div className="relative mx-auto max-w-6xl px-4 pb-24 pt-12 text-center text-white sm:px-6 sm:pb-28 sm:pt-14">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-xs font-semibold tracking-wide backdrop-blur-xs">
+              <Compass className="h-3.5 w-3.5 text-[#9DC6BD]" />
+              SOLO TRAVEL COMMUNITY · ĐẶT VÉ & GHÉP BẠN ĐỒNG HÀNH
+            </span>
+
+            <h1 className="font-display mx-auto mt-3 max-w-3xl text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[42px]">
               SoloMate - Đi một mình, không đi lẻ loi
             </h1>
 
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--color-ink-700)] sm:text-lg">
-              SoloMate kết nối du khách đi một mình theo điểm đến, thời gian, ngân sách và phong cách du lịch để bạn chọn đúng người trước khi lên đường.
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base">
+              Tìm bạn đồng hành cùng gu, cùng lịch trình — kết hợp đặt vé máy bay, tàu hỏa, xe khách và phòng ở ghép tiết kiệm 50% chi phí.
             </p>
 
-            <p className="font-display mt-3 text-base font-semibold text-[var(--color-sky-800)]">
-              Hành trình của bạn, người đồng hành do bạn chọn.
-            </p>
-
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link to="/ghep-keo" className="btn-primary text-sm sm:text-base">
-                <span>Tìm chuyến đi phù hợp</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <a href="#hoat-dong" className="btn-secondary text-sm sm:text-base">
-                Xem SoloMate hoạt động thế nào
-              </a>
-            </div>
-
-            {/* Trust Strip */}
-            <div className="mt-7 flex flex-wrap items-center gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-white/90 px-4 py-3 text-xs font-medium text-[var(--color-ink-700)] shadow-xs sm:text-sm">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-jade-100)]/65 px-3 py-1">
-                <ShieldCheck className="h-4 w-4 text-[var(--color-jade-700)]" />
-                Hồ sơ xác thực SĐT - CCCD
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs font-medium text-white/90">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="h-4 w-4 text-[#9DC6BD]" />
+                Hồ sơ xác thực SĐT & CCCD
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-sky-100)]/65 px-3 py-1">
-                <Wallet className="h-4 w-4 text-[var(--color-sky-700)]" />
-                Chia sẻ tiền phòng
+              <span className="inline-flex items-center gap-1.5">
+                <Wallet className="h-4 w-4 text-[#A7CCE6]" />
+                Chia sẻ tiền phòng giảm 50%
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-sos-100)]/75 px-3 py-1">
-                <BellRing className="h-4 w-4 text-[var(--color-sos-600)]" />
-                Nút SOS cho chuyến đi Premium
+              <span className="inline-flex items-center gap-1.5">
+                <BellRing className="h-4 w-4 text-[#F8B4B4]" />
+                Hỗ trợ khẩn cấp SOS 24/7
               </span>
             </div>
           </div>
+        </div>
 
-          <div className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-3xl border border-[var(--color-jade-300)]/60 bg-white p-2 shadow-[var(--shadow-hover)]">
-              <img
-                src="./assets/hero/hero-graphic.png"
-                alt="Minh họa đồ họa SoloMate — hai bạn đồng hành gặp gỡ trên hành trình khám phá thiên nhiên"
-                className="aspect-[16/10] w-full rounded-2xl object-cover lg:aspect-[5/4]"
-              />
-              <div className="mt-2 flex items-center justify-between rounded-xl bg-[var(--color-cream-100)] px-3.5 py-2.5 text-xs text-[var(--color-ink-700)]">
-                <span className="font-semibold text-[var(--color-ink-900)]">
-                  Đà Lạt · Tà Xùa · Hà Giang · Phú Quốc
-                </span>
-                <span className="rounded-full bg-white px-2.5 py-0.5 font-semibold text-[var(--color-jade-700)]">
-                  Ghép nhóm an toàn
-                </span>
-              </div>
+        {/* Overlapping White Multi-Tab Search Bar */}
+        <div className="relative z-20 mx-auto -mt-16 max-w-5xl px-4 sm:px-6">
+          <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-white shadow-[0_20px_50px_-15px_rgba(15,41,46,0.22)]">
+            {/* Search Category Tabs */}
+            <div
+              role="tablist"
+              aria-label="Loại hình tìm kiếm"
+              className="flex overflow-x-auto border-b border-[var(--border-subtle)] bg-[#F8FAFB] px-2 pt-2 sm:justify-center sm:gap-1"
+            >
+              {[
+                { id: 'tour', label: 'Tìm bạn ghép chuyến', icon: Users },
+                { id: 'flight', label: 'Vé máy bay', icon: Plane },
+                { id: 'train', label: 'Tàu hỏa & Xe', icon: Train },
+                { id: 'hotel', label: 'Phòng ở ghép -50%', icon: BedDouble },
+                { id: 'heritage', label: 'Lịch trình di sản', icon: Landmark },
+              ].map((t) => {
+                const Icon = t.icon;
+                const active = searchTab === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setSearchTab(t.id as SearchTab)}
+                    className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-xs font-bold transition-colors sm:text-sm ${
+                      active
+                        ? 'border-[var(--color-sky-700)] bg-white text-[var(--color-sky-800)]'
+                        : 'border-transparent text-[var(--color-ink-700)] hover:text-[var(--color-ink-900)]'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" />
+                    <span>{t.label}</span>
+                  </button>
+                );
+              })}
             </div>
+
+            {/* Search Input Bar */}
+            <form
+              onSubmit={handleHeroSearch}
+              className="grid gap-3 p-4 sm:p-5 md:grid-cols-12"
+            >
+              <div className="relative md:col-span-5">
+                <MapPin className="absolute left-3.5 top-3.5 h-4 w-4 text-[var(--color-jade-700)]" />
+                <input
+                  type="text"
+                  value={queryText}
+                  onChange={(e) => setQueryText(e.target.value)}
+                  placeholder={
+                    searchTab === 'flight'
+                      ? 'Nhập điểm bay (VD: Phú Quốc, Đà Nẵng, Đà Lạt...)'
+                      : searchTab === 'train'
+                        ? 'Tuyến tàu / xe (VD: Hà Nội, Huế, Sapa, Đà Lạt...)'
+                        : 'Bạn muốn đi đâu? (Tà Xùa, Hà Giang, Phú Quốc...)'
+                  }
+                  className="w-full rounded-xl border border-[var(--border-subtle)] bg-[#F8FAFB] py-3 pl-10 pr-3 text-sm font-medium text-[var(--color-ink-900)]"
+                />
+              </div>
+
+              <div className="relative md:col-span-3">
+                <Calendar className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-[var(--color-sky-700)]" />
+                <input
+                  type="date"
+                  aria-label="Ngày khởi hành"
+                  value={departDate}
+                  onChange={(e) => setDepartDate(e.target.value)}
+                  className="w-full rounded-xl border border-[var(--border-subtle)] bg-[#F8FAFB] py-3 pl-10 pr-3 text-sm text-[var(--color-ink-900)]"
+                />
+              </div>
+
+              <div className="md:col-span-2">
+                <select
+                  aria-label="Gu du lịch hoặc hạng chỗ"
+                  value={travelStyle}
+                  onChange={(e) => setTravelStyle(e.target.value)}
+                  className="w-full rounded-xl border border-[var(--border-subtle)] bg-[#F8FAFB] px-3 py-3 text-sm text-[var(--color-ink-900)]"
+                >
+                  <option value="">Tất cả gu đi</option>
+                  <option value="Trekking săn mây">Trekking săn mây</option>
+                  <option value="Phượt khám phá">Phượt khám phá</option>
+                  <option value="Nghỉ dưỡng biển">Nghỉ dưỡng biển</option>
+                  <option value="Văn hoá và ẩm thực">Văn hoá & ẩm thực</option>
+                  <option value="Chữa lành cuối tuần">Chữa lành</option>
+                </select>
+              </div>
+
+              <div className="md:col-span-2">
+                <button
+                  type="submit"
+                  className="flex h-full w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-sky-700)] px-5 py-3 font-display text-sm font-bold text-white shadow-sm transition-colors hover:bg-[var(--color-sky-800)]"
+                >
+                  <Search className="h-4 w-4" />
+                  <span>TÌM KIẾM</span>
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       </section>
 
-      {/* 2.4 FEATURED TOURS (~45% prominence right below Hero) */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      {/* PARTNER ECOSYSTEM STRIP */}
+      <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border-subtle)] bg-white px-5 py-4 shadow-xs">
+          <div>
+            <p className="font-display text-xs font-bold uppercase tracking-wider text-[var(--color-ink-500)]">
+              Đối tác vận chuyển & lưu trú liên kết
+            </p>
+            <p className="mt-0.5 text-xs text-[var(--color-ink-700)]">
+              Đặt vé trực tiếp, đồng bộ lịch trình cùng bạn đồng hành
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            {TRAVEL_PARTNERS.map((p) => (
+              <Link
+                key={p.id}
+                to="/dat-ve"
+                title={`${p.name} — ${p.perk}`}
+                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[#F8FAFB] px-2.5 py-1.5 transition-colors hover:border-[var(--color-sky-500)] hover:bg-white"
+              >
+                <PartnerLogo partnerId={p.id} size="sm" />
+                <span className="hidden text-xs font-semibold text-[var(--color-ink-900)] sm:inline">
+                  {p.name}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* AGODA-STYLE 3-CARD PROMO DEALS STRIP */}
+      <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between">
+          <h2 className="font-display text-xl font-bold text-[var(--color-ink-900)] sm:text-2xl">
+            Ưu đãi nổi bật dành cho người đi một mình
+          </h2>
+          <Link
+            to="/dat-ve"
+            className="text-xs font-bold text-[var(--color-sky-800)] hover:underline sm:text-sm"
+          >
+            Xem tất cả ưu đãi →
+          </Link>
+        </div>
+
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
+          <Link
+            to="/dat-ve?tab=hotel"
+            className="group relative overflow-hidden rounded-2xl border border-[var(--color-jade-300)] bg-gradient-to-br from-[#1C4D46] to-[#2B6C61] p-5 text-white shadow-sm transition-transform hover:-translate-y-0.5"
+          >
+            <span className="inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold">
+              TIẾT KIỆM 50%
+            </span>
+            <h3 className="font-display mt-3 text-lg font-bold">
+              Ở ghép phòng đôi — Chia đôi chi phí
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-white/85">
+              Phòng 600.000đ/đêm ở 2 đêm chỉ còn 600.000đ/người với 2 giường đơn tách biệt.
+            </p>
+            <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#B3E5D8] group-hover:underline">
+              Tìm phòng ở ghép <ArrowRight className="h-3.5 w-3.5" />
+            </span>
+          </Link>
+
+          <Link
+            to="/dat-ve?tab=flight"
+            className="group relative overflow-hidden rounded-2xl border border-[var(--color-sky-300)] bg-gradient-to-br from-[#1E4B6D] to-[#2B648F] p-5 text-white shadow-sm transition-transform hover:-translate-y-0.5"
+          >
+            <span className="inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold">
+              VÉ MÁY BAY · TÀU HỎA · XE
+            </span>
+            <h3 className="font-display mt-3 text-lg font-bold">
+              Đặt vé cùng chuyến & chia xe trung chuyển
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-white/85">
+              Xem trước số thành viên cùng chuyến bay hoặc khoang tàu để đi chung về điểm hẹn.
+            </p>
+            <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#CBE6FA] group-hover:underline">
+              Đặt vé đối tác <ArrowRight className="h-3.5 w-3.5" />
+            </span>
+          </Link>
+
+          <Link
+            to="/khan-cap"
+            className="group relative overflow-hidden rounded-2xl border border-[var(--color-cream-200)] bg-gradient-to-br from-[#344A53] to-[#1D3239] p-5 text-white shadow-sm transition-transform hover:-translate-y-0.5"
+          >
+            <span className="inline-block rounded-full bg-[#E12D2D] px-2.5 py-0.5 text-[11px] font-bold">
+              AN TOÀN CHUYẾN ĐI
+            </span>
+            <h3 className="font-display mt-3 text-lg font-bold">
+              Gói bảo vệ SOS Premium 50.000đ/ngày
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-white/85">
+              Mở khóa nút SOS một chạm, bản đồ điểm an toàn gần nhất và xác nhận “Tôi đã đến nơi”.
+            </p>
+            <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#FDE68A] group-hover:underline">
+              Tìm hiểu gói Premium <ArrowRight className="h-3.5 w-3.5" />
+            </span>
+          </Link>
+        </div>
+      </section>
+
+      {/* AGODA-STYLE DESTINATIONS SHOWCASE */}
+      <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 className="font-display text-xl font-bold text-[var(--color-ink-900)] sm:text-2xl">
+              Điểm đến được yêu thích tại Việt Nam
+            </h2>
+            <p className="mt-1 text-xs text-[var(--color-ink-500)] sm:text-sm">
+              Chọn điểm đến để xem ngay các nhóm đang mở ghép và vé di chuyển phù hợp
+            </p>
+          </div>
+          <Link
+            to="/goi-y-lich-trinh"
+            className="text-xs font-bold text-[var(--color-sky-800)] hover:underline sm:text-sm"
+          >
+            Khám phá 15 lịch trình di sản →
+          </Link>
+        </div>
+
+        <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {DESTINATIONS_SHOWCASE.map((dest) => (
+            <Link
+              key={dest.name}
+              to={
+                dest.tourSlug
+                  ? `/tour/${dest.tourSlug}`
+                  : `/ghep-keo?tour=${encodeURIComponent(dest.name)}`
+              }
+              className="group overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-white shadow-xs transition-all hover:-translate-y-1 hover:shadow-md"
+            >
+              <div className="aspect-[4/3] overflow-hidden">
+                <img
+                  src={dest.image}
+                  alt={dest.name}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-3">
+                <h3 className="font-display text-sm font-bold text-[var(--color-ink-900)]">
+                  {dest.name}
+                </h3>
+                <p className="text-[11px] text-[var(--color-ink-500)]">
+                  {dest.tripsCount} nhóm đang mở
+                </p>
+                <p className="mt-1 text-xs font-bold tabular-nums text-[var(--color-jade-900)]">
+                  Từ {formatVND(dest.startingPrice)}
+                </p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* FEATURED TOURS — AGODA PROPERTY CARD LAYOUT */}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-jade-700)]">
               Chuyến đi đang mở ghép
             </span>
             <h2 className="font-display mt-1 text-2xl font-bold text-[var(--color-ink-900)] sm:text-3xl">
-              5 hành trình trọng tâm đang tìm bạn đồng hành
+              Lịch trình chọn lọc đang tìm thêm bạn đồng hành
             </h2>
-            <p className="mt-2 max-w-2xl text-sm text-[var(--color-ink-700)]">
-              Trang chi tiết của mỗi chuyến ghi rõ chi phí đã gồm và chưa gồm những gì, lịch trình từng ngày và danh sách thành viên đã tham gia.
+            <p className="mt-1.5 max-w-2xl text-sm text-[var(--color-ink-700)]">
+              Minh bạch chi phí đã bao gồm và chưa bao gồm, lịch trình chi tiết từng ngày và hồ sơ thành viên đã tham gia.
             </p>
           </div>
           <Link
             to="/ghep-keo"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-sky-800)] hover:underline"
+            className="btn-secondary px-4 py-2 text-xs sm:text-sm"
           >
             Xem tất cả thẻ ghép kèo <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-5 lg:grid-cols-2">
           {FEATURED_TOURS.map((tour) => (
             <article
               key={tour.slug}
-              className="card-solomate flex flex-col overflow-hidden"
+              className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-white shadow-xs transition-all hover:border-[var(--color-sky-300)] hover:shadow-md sm:flex-row"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--color-cream-100)]">
+              <div className="relative shrink-0 sm:w-56">
                 <img
                   src={tour.image}
                   alt={tour.title}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+                  className="h-48 w-full object-cover sm:h-full"
                 />
-                <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-[var(--color-jade-900)] shadow-xs">
+                <span className="absolute left-2.5 top-2.5 rounded-lg bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[var(--color-jade-900)] shadow-xs">
                   {tour.style}
                 </span>
               </div>
 
-              <div className="flex flex-1 flex-col p-5">
-                <p className="text-xs font-medium text-[var(--color-sky-800)]">
-                  {tour.tagline}
-                </p>
-                <h3 className="font-display mt-1 text-lg font-bold text-[var(--color-ink-900)]">
-                  {tour.title}
-                </h3>
+              <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+                <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <p className="text-[11px] font-semibold text-[var(--color-sky-800)]">
+                        {tour.tagline}
+                      </p>
+                      <h3 className="font-display mt-0.5 text-lg font-bold text-[var(--color-ink-900)]">
+                        {tour.title}
+                      </h3>
+                    </div>
+                    <div className="shrink-0 text-right">
+                      <span className="inline-block rounded-lg bg-[var(--color-sky-700)] px-2 py-0.5 font-display text-xs font-extrabold text-white">
+                        {tour.ratingScore}
+                      </span>
+                      <span className="mt-0.5 block text-[10px] text-[var(--color-ink-500)]">
+                        {tour.reviewCount} đánh giá
+                      </span>
+                    </div>
+                  </div>
 
-                <div className="mt-3 space-y-1.5 text-sm text-[var(--color-ink-700)]">
-                  <p className="flex items-center gap-2">
-                    <MapPin className="h-4 w-4 shrink-0 text-[var(--color-jade-700)]" />
-                    <span>Điểm đến: {tour.destination}</span>
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <Users className="h-4 w-4 shrink-0 text-[var(--color-sky-700)]" />
-                    <span>
-                      Đã có <strong>{tour.joinedCount}</strong> · cần tìm thêm{' '}
-                      <strong>{tour.neededCount}</strong> · Độ tuổi: {tour.ageRange}
-                    </span>
-                  </p>
+                  <div className="mt-2.5 space-y-1 text-xs text-[var(--color-ink-700)]">
+                    <p className="flex items-center gap-1.5">
+                      <MapPin className="h-3.5 w-3.5 text-[var(--color-jade-700)]" />
+                      <span>{tour.destination}</span>
+                    </p>
+                    <p className="flex items-center gap-1.5">
+                      <Users className="h-3.5 w-3.5 text-[var(--color-sky-700)]" />
+                      <span>
+                        Đã có <strong>{tour.joinedCount}</strong> · Cần thêm{' '}
+                        <strong className="text-[#E12D2D]">{tour.neededCount}</strong> · Tuổi {tour.ageRange}
+                      </span>
+                    </p>
+                  </div>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-4">
+                <div className="mt-4 flex items-end justify-between gap-3 border-t border-[var(--border-subtle)] pt-3">
                   <div>
-                    <span className="block text-[11px] text-[var(--color-ink-500)]">
-                      Chi phí dự kiến
+                    <span className="inline-flex items-center gap-1 rounded bg-[var(--color-sage-100)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--color-sage-700)]">
+                      <Sparkles className="h-2.5 w-2.5" /> Giá ghép nhóm
                     </span>
-                    <span className="font-display text-base font-bold text-[var(--color-jade-900)]">
-                      {formatVND(tour.estimatedCost)}/người
-                    </span>
+                    <div className="mt-0.5 flex items-baseline gap-1.5">
+                      <span className="font-display text-lg font-extrabold tabular-nums text-[#E12D2D]">
+                        {formatVND(tour.estimatedCost)}
+                      </span>
+                      <span className="text-[11px] tabular-nums text-[var(--color-ink-500)] line-through">
+                        {formatVND(tour.soloRoomCost)}
+                      </span>
+                    </div>
                   </div>
+
                   <Link
                     to={`/tour/${tour.slug}`}
-                    className="btn-secondary px-4 py-2 text-xs"
+                    className="rounded-xl bg-[var(--color-jade-700)] px-4 py-2 font-display text-xs font-bold text-white transition-colors hover:bg-[var(--color-jade-900)]"
                   >
-                    Xem chi tiết <ArrowRight className="h-3.5 w-3.5" />
+                    Xem chi tiết →
                   </Link>
                 </div>
               </div>
@@ -223,58 +505,65 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2.3 HOW IT WORKS */}
+      {/* HOW IT WORKS + MODERN EDITORIAL ILLUSTRATION */}
       <section
         id="hoat-dong"
-        className="border-y border-[var(--border-subtle)] bg-[var(--color-cream-100)]/65 py-14"
+        className="border-y border-[var(--border-subtle)] bg-white py-14"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-5">
+            <img
+              src="./assets/hero/hero-graphic.png"
+              alt="Minh họa cộng đồng SoloMate kết nối bạn đồng hành"
+              className="w-full rounded-3xl border border-[var(--border-subtle)] shadow-sm"
+            />
+          </div>
+          <div className="lg:col-span-7">
             <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-sky-800)]">
-              Quy trình 4 bước rõ ràng
+              Quy trình 4 bước đơn giản
             </span>
             <h2 className="font-display mt-1 text-2xl font-bold text-[var(--color-ink-900)] sm:text-3xl">
               SoloMate hoạt động thế nào?
             </h2>
-          </div>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {HOW_IT_WORKS.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-2xl border border-[var(--border-subtle)] bg-white p-5 shadow-xs"
-              >
-                <span className="font-display inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-jade-100)] text-sm font-extrabold text-[var(--color-jade-900)]">
-                  {item.step}
-                </span>
-                <h3 className="font-display mt-3 text-base font-bold text-[var(--color-ink-900)]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--color-ink-700)]">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {HOW_IT_WORKS.map((item) => (
+                <div
+                  key={item.step}
+                  className="rounded-2xl border border-[var(--border-subtle)] bg-[#F8FAFB] p-5"
+                >
+                  <span className="font-display inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-jade-700)] text-xs font-extrabold text-white">
+                    {item.step}
+                  </span>
+                  <h3 className="font-display mt-3 text-sm font-bold text-[var(--color-ink-900)]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--color-ink-700)]">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2.5 USP */}
+      {/* USPs */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
             <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-jade-700)]">
-              Lợi ích & Điểm khác biệt
+              Lợi ích khi đồng hành cùng SoloMate
             </span>
             <h2 className="font-display mt-1 text-2xl font-bold text-[var(--color-ink-900)] sm:text-3xl">
-              Vì sao nên chọn SoloMate?
+              Vì sao hơn 12.000 người đi một mình chọn SoloMate?
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-700)]">
-              Không chỉ là tìm người đi cùng, SoloMate giúp bạn tính trước chi phí, mức độ hợp gu và đảm bảo tự do cá nhân trong suốt hành trình.
+              Không chỉ đặt vé và phòng dễ dàng như một sàn du lịch hiện đại, SoloMate giúp bạn chọn đúng người đồng hành hợp nhịp mà vẫn giữ trọn không gian riêng tư.
             </p>
-            <div className="mt-6 rounded-2xl border border-[var(--color-sky-300)]/60 bg-[var(--color-sky-100)]/55 p-5">
+            <div className="mt-6 rounded-2xl border border-[var(--color-sky-300)] bg-[var(--color-sky-100)]/60 p-5">
               <p className="font-display text-sm font-semibold italic text-[var(--color-ink-900)]">
-                “Đi một mình, chọn bạn đồng hành theo cách của bạn.”
+                “Hành trình của bạn, người đồng hành do bạn chọn.”
               </p>
               <Link to="/ghep-keo" className="btn-primary mt-4 text-xs sm:text-sm">
                 Tìm chuyến đi phù hợp <ArrowRight className="h-4 w-4" />
@@ -297,10 +586,10 @@ export function HomePage() {
                       <Icon className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="font-display text-base font-bold text-[var(--color-ink-900)]">
+                      <h3 className="font-display text-sm font-bold text-[var(--color-ink-900)]">
                         {usp.title}
                       </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-ink-700)]">
+                      <p className="mt-1 text-xs leading-relaxed text-[var(--color-ink-700)]">
                         {usp.desc}
                       </p>
                     </div>
@@ -312,23 +601,23 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2.6 TESTIMONIALS / TRUST PROOF */}
-      <section className="border-t border-[var(--border-subtle)] bg-white/80 py-14">
+      {/* TESTIMONIALS */}
+      <section className="border-t border-[var(--border-subtle)] bg-white py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-jade-700)]">
-                Bằng chứng tin cậy
+                Trải nghiệm thực tế
               </span>
               <h2 className="font-display mt-1 text-2xl font-bold text-[var(--color-ink-900)] sm:text-3xl">
-                Đánh giá thực tế từ cộng đồng SoloMate
+                Đánh giá từ cộng đồng SoloMate
               </h2>
             </div>
             <Link
               to="/review"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-sky-800)] hover:underline"
             >
-              Xem & viết Review nhận xu <ArrowRight className="h-4 w-4" />
+              Xem tất cả & viết đánh giá nhận xu <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
@@ -336,7 +625,7 @@ export function HomePage() {
             {INITIAL_REVIEWS.slice(0, 3).map((rev) => (
               <div
                 key={rev.id}
-                className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-6"
+                className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[#F8FAFB] p-6"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -361,7 +650,7 @@ export function HomePage() {
                   </div>
                   <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--color-jade-700)]">
                     <CheckCircle2 className="h-3.5 w-3.5" />
-                    Đã đi thật
+                    Đã xác thực chuyến đi
                   </span>
                 </div>
               </div>

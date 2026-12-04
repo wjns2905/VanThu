@@ -3,9 +3,11 @@ import { useEffect } from 'react';
 import { AppStateProvider } from './context/AppStateContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { BookingsDrawer } from './components/BookingsDrawer';
 import { HomePage } from './pages/HomePage';
 import { TourDetailPage } from './pages/TourDetailPage';
 import { MatchPage } from './pages/MatchPage';
+import { BookingHubPage } from './pages/BookingHubPage';
 import { ItinerariesPage } from './pages/ItinerariesPage';
 import { EmergencyPage } from './pages/EmergencyPage';
 import { ReviewPage } from './pages/ReviewPage';
@@ -26,11 +28,13 @@ export function App() {
         <ScrollToTop />
         <div className="flex min-h-dvh flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
           <Navbar />
+          <BookingsDrawer />
           <main className="flex-1">
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/tour/:slug" element={<TourDetailPage />} />
               <Route path="/ghep-keo" element={<MatchPage />} />
+              <Route path="/dat-ve" element={<BookingHubPage />} />
               <Route path="/goi-y-lich-trinh" element={<ItinerariesPage />} />
               <Route path="/khan-cap" element={<EmergencyPage />} />
               <Route path="/review" element={<ReviewPage />} />

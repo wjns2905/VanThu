@@ -167,7 +167,7 @@ export function MatchPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-jade-700)]">
-            Smart Matching Filter
+            Kết nối bạn đồng hành
           </span>
           <h1 className="font-display mt-1 text-2xl font-extrabold text-[var(--color-ink-900)] sm:text-3xl">
             Thẻ ghép kèo & Quản lý lịch trình riêng tư
@@ -242,7 +242,7 @@ export function MatchPage() {
                 </h2>
               </div>
               <p className="mt-1 text-xs text-[var(--color-ink-500)]">
-                Hệ thống tự động so khớp để tính độ tương thích (%) trên từng thẻ bên phải.
+                Chọn thói quen của bạn để tìm những người bạn đồng hành hợp nhịp nhất.
               </p>
 
               <div className="mt-4 space-y-4 text-xs">
@@ -788,10 +788,10 @@ export function MatchPage() {
             {/* Preview what companion sees */}
             <div className="rounded-2xl border border-[var(--color-sage-300)] bg-[var(--color-sage-100)]/55 p-5">
               <h4 className="font-display text-sm font-bold text-[var(--color-ink-900)]">
-                Góc nhìn của bạn đồng hành
+                Hiển thị với thành viên khác
               </h4>
               <p className="mt-1 text-xs text-[var(--color-ink-700)]">
-                Đây là lịch của bạn khi người khác xem:
+                Khi người đồng hành xem lịch của bạn:
               </p>
               <ul className="mt-3 space-y-2 text-xs">
                 {scheduleSlots.map((s) => (

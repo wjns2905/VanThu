@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { INITIAL_MATCH_CARDS } from '../data/companions';
 import { INITIAL_REVIEWS } from '../data/reviews';
 import type {
+  BookingItem,
   ExpectationAnswers,
   MatchCardItem,
   ScheduleSlot,
@@ -15,6 +16,9 @@ interface AppStateContextValue {
   connectedIds: string[];
   scheduleSlots: ScheduleSlot[];
   reviews: UserReview[];
+  bookings: BookingItem[];
+  bookingsDrawerOpen: boolean;
+  setBookingsDrawerOpen: (open: boolean) => void;
   sosLogs: string[];
   loginOrRegister: (data: {
     username: string;
@@ -27,7 +31,12 @@ interface AppStateContextValue {
   updateExpectations: (answers: ExpectationAnswers) => void;
   logout: () => void;
   toggleConnect: (matchId: string) => { ok: boolean; message: string };
-  addMatchCard: (card: Omit<MatchCardItem, 'id' | 'avatar' | 'verified' | 'authorName' | 'age' | 'gender' | 'expectations'>) => void;
+  addMatchCard: (
+    card: Omit<
+      MatchCardItem,
+      'id' | 'avatar' | 'verified' | 'authorName' | 'age' | 'gender' | 'expectations'
+    >,
+  ) => void;
   toggleScheduleMode: (slotId: string) => void;
   addScheduleSlot: (slot: Omit<ScheduleSlot, 'id'>) => void;
   removeScheduleSlot: (slotId: string) => void;
@@ -35,7 +44,24 @@ interface AppStateContextValue {
   saveEmergencyContact: (contact: UserProfile['emergencyContact']) => void;
   triggerSos: () => void;
   sendSafeArrival: () => void;
-  addReview: (review: Omit<UserReview, 'id' | 'authorName' | 'authorAge' | 'authorCity' | 'verified' | 'coinsEarned' | 'status' | 'createdAt'>) => number;
+  addReview: (
+    review: Omit<
+      UserReview,
+      | 'id'
+      | 'authorName'
+      | 'authorAge'
+      | 'authorCity'
+      | 'verified'
+      | 'coinsEarned'
+      | 'status'
+      | 'createdAt'
+    >,
+  ) => number;
+  addBooking: (
+    item: Omit<BookingItem, 'id' | 'bookingCode' | 'createdAt' | 'status'>,
+    coinsUsed?: number,
+  ) => BookingItem;
+  cancelBooking: (id: string) => void;
 }
 
 const DEFAULT_USER: UserProfile = {
@@ -59,7 +85,7 @@ const DEFAULT_USER: UserProfile = {
   premiumActive: false,
   premiumDays: 3,
   emergencyContact: {
-    name: 'Nguyễn Văn Hùng (Bố)',
+    name: 'Nguyễn Văn Hùng',
     relation: 'Bố ruột',
     phone: '0987654321',
   },
@@ -96,7 +122,7 @@ const DEFAULT_SLOTS: ScheduleSlot[] = [
   },
 ];
 
-const STORAGE_KEY = 'solomate_state_v1';
+const STORAGE_KEY = 'solomate_state_v2';
 
 const AppStateContext = createContext<AppStateContextValue | null>(null);
 
@@ -166,6 +192,20 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     return INITIAL_REVIEWS;
   });
 
+  const [bookings, setBookings] = useState<BookingItem[]>(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.bookings)) return parsed.bookings;
+      }
+    } catch {
+      // fallback
+    }
+    return [];
+  });
+
+  const [bookingsDrawerOpen, setBookingsDrawerOpen] = useState(false);
   const [sosLogs, setSosLogs] = useState<string[]>([]);
 
   useEffect(() => {
@@ -178,12 +218,13 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
           connectedIds,
           scheduleSlots,
           reviews,
+          bookings,
         }),
       );
     } catch {
       // ignore storage quota errors
     }
-  }, [user, matchCards, connectedIds, scheduleSlots, reviews]);
+  }, [user, matchCards, connectedIds, scheduleSlots, reviews, bookings]);
 
   const loginOrRegister: AppStateContextValue['loginOrRegister'] = (data) => {
     setUser((prev) => ({
@@ -210,12 +251,13 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   };
 
   const toggleConnect = (matchId: string) => {
-    const isFullyVerified = user.isLoggedIn && user.cccdVerified && user.phoneOtpVerified;
+    const isFullyVerified =
+      user.isLoggedIn && user.cccdVerified && user.phoneOtpVerified;
     if (!isFullyVerified) {
       return {
         ok: false,
         message:
-          'Tài khoản chưa hoàn tất xác thực 2 lớp (SĐT OTP + CCCD) nên bị hạn chế gửi lời mời kết nối. Vui lòng vào mục Đăng ký/Đăng nhập để xác thực.',
+          'Vui lòng hoàn tất xác thực số điện thoại và giấy tờ tùy thân để gửi lời mời kết nối tới thành viên.',
       };
     }
 
@@ -226,7 +268,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     setConnectedIds((prev) => [...prev, matchId]);
     return {
       ok: true,
-      message: 'Đã gửi lời mời kết nối! Hai bên có thể xem lịch trình chung & nhắn tin trao đổi.',
+      message:
+        'Đã gửi lời mời kết nối! Hai bên có thể xem lịch trình chung và trao đổi trực tiếp.',
     };
   };
 
@@ -289,7 +332,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       second: '2-digit',
     });
     setSosLogs((prev) => [
-      `[${now}] ĐÃ GỬI SOS KHẨN CẤP: Vị trí GPS hiện tại & mã chuyến đi tới ${user.emergencyContact.name} (${user.emergencyContact.phone}) và đội điều hành SoloMate 24/7.`,
+      `[${now}] Tín hiệu SOS đã được gửi kèm vị trí hiện tại tới ${user.emergencyContact.name} (${user.emergencyContact.phone}) và đội hỗ trợ SoloMate 24/7.`,
       ...prev,
     ]);
   };
@@ -300,7 +343,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       minute: '2-digit',
     });
     setSosLogs((prev) => [
-      `[${now}] XÁC NHẬN AN TOÀN: Đã gửi thông báo “Tôi đã đến nơi an toàn” tới ${user.emergencyContact.name}.`,
+      `[${now}] Đã gửi thông báo “Tôi đã đến nơi an toàn” tới ${user.emergencyContact.name}.`,
       ...prev,
     ]);
   };
@@ -323,6 +366,28 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     return earned;
   };
 
+  const addBooking: AppStateContextValue['addBooking'] = (item, coinsUsed = 0) => {
+    const booking: BookingItem = {
+      ...item,
+      id: `bk-${Date.now()}`,
+      bookingCode: `SM-${Math.floor(100000 + Math.random() * 900000)}`,
+      status: 'Đã xác nhận',
+      createdAt: new Date().toLocaleDateString('vi-VN'),
+    };
+    setBookings((prev) => [booking, ...prev]);
+    if (coinsUsed > 0) {
+      setUser((prev) => ({
+        ...prev,
+        coins: Math.max(0, prev.coins - coinsUsed),
+      }));
+    }
+    return booking;
+  };
+
+  const cancelBooking = (id: string) => {
+    setBookings((prev) => prev.filter((b) => b.id !== id));
+  };
+
   return (
     <AppStateContext.Provider
       value={{
@@ -331,6 +396,9 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         connectedIds,
         scheduleSlots,
         reviews,
+        bookings,
+        bookingsDrawerOpen,
+        setBookingsDrawerOpen,
         sosLogs,
         loginOrRegister,
         updateProfile,
@@ -346,6 +414,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         triggerSos,
         sendSafeArrival,
         addReview,
+        addBooking,
+        cancelBooking,
       }}
     >
       {children}

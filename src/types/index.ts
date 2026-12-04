@@ -47,6 +47,9 @@ export interface FeaturedTour {
   neededCount: number;
   ageRange: string;
   estimatedCost: number;
+  soloRoomCost: number;
+  ratingScore: number;
+  reviewCount: number;
   image: string;
   includedCosts: string[];
   excludedCosts: string[];
@@ -123,6 +126,68 @@ export interface UserReview {
   image?: string;
   coinsEarned: number;
   status: 'Đã duyệt' | 'Đang kiểm duyệt';
+  createdAt: string;
+}
+
+export type TransportKind = 'flight' | 'train' | 'bus';
+
+export interface PartnerOffer {
+  id: string;
+  kind: TransportKind;
+  partnerId:
+    | 'vietnam-airlines'
+    | 'vietjet'
+    | 'bamboo'
+    | 'dsvn'
+    | 'futa'
+    | 'sao-viet';
+  partnerName: string;
+  code: string;
+  from: string;
+  to: string;
+  departureTime: string;
+  arrivalTime: string;
+  duration: string;
+  seatClass: string;
+  price: number;
+  companionsOnRoute: number;
+  sharedTransferNote: string;
+  amenities: string[];
+}
+
+export interface HotelStay {
+  id: string;
+  name: string;
+  destination: string;
+  address: string;
+  image: string;
+  rating: number;
+  ratingLabel: string;
+  reviewCount: number;
+  fullRoomPricePerNight: number;
+  sharedPricePerNight: number;
+  verifiedCompanionsLooking: number;
+  amenities: string[];
+  roomType: string;
+}
+
+export interface BookingItem {
+  id: string;
+  bookingCode: string;
+  category:
+    | 'Chuyến đi ghép'
+    | 'Vé máy bay'
+    | 'Vé tàu hỏa'
+    | 'Vé xe khách'
+    | 'Phòng ở ghép';
+  title: string;
+  subtitle: string;
+  partnerName: string;
+  dateLabel: string;
+  totalPrice: number;
+  discountApplied: number;
+  sharedRoomSaved?: number;
+  status: 'Đã giữ chỗ' | 'Đã xác nhận';
   createdAt: string;
 }
 

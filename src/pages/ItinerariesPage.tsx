@@ -122,13 +122,19 @@ export function ItinerariesPage() {
                 ))}
               </div>
 
-              <div className="mt-auto pt-5">
+              <div className="mt-auto space-y-2 pt-5">
                 <Link
                   to={`/ghep-keo?tour=${encodeURIComponent(item.location)}`}
                   className="btn-primary w-full text-xs"
                 >
                   <span>Ghép kèo cho tour này</span>
                   <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                  to={`/dat-ve?q=${encodeURIComponent(item.location)}`}
+                  className="block text-center text-xs font-semibold text-[var(--color-sky-800)] hover:underline"
+                >
+                  Tìm vé tàu xe & phòng gần {item.location} →
                 </Link>
               </div>
             </div>

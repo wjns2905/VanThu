@@ -223,7 +223,7 @@ export function EmergencyPage() {
             </h2>
             {!user.premiumActive && (
               <p className="mt-1 text-xs text-[var(--color-ink-500)]">
-                Vui lòng kích hoạt gói Premium ở mục 1 (hoặc bấm thử nghiệm bên dưới sau khi kích hoạt) để gửi tín hiệu thời gian thực.
+                Kích hoạt gói bảo vệ chuyến đi Premium ở bước 1 để bật nút SOS khẩn cấp và xác nhận an toàn.
               </p>
             )}
 
@@ -252,7 +252,7 @@ export function EmergencyPage() {
             {sosLogs.length > 0 && (
               <div className="mt-4 space-y-2 rounded-xl bg-[var(--color-cream-100)] p-3.5 text-xs">
                 <p className="font-bold text-[var(--color-ink-900)]">
-                  Nhật ký tín hiệu an toàn:
+                  Thông báo an toàn đã gửi:
                 </p>
                 {sosLogs.map((log, i) => (
                   <p key={i} className="leading-relaxed text-[var(--color-ink-700)]">
@@ -277,7 +277,7 @@ export function EmergencyPage() {
                 </p>
               </div>
               <span className="inline-flex items-center gap-1 rounded-full bg-[var(--color-jade-100)] px-3 py-1 text-xs font-semibold text-[var(--color-jade-900)]">
-                <Navigation className="h-3.5 w-3.5" /> GPS đang bật
+                <Navigation className="h-3.5 w-3.5" /> Điểm hỗ trợ gần bạn
               </span>
             </div>
 

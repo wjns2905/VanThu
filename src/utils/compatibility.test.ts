@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { calculateCompatibility, formatVND } from './compatibility';
 import { FEATURED_TOURS } from '../data/tours';
 import { HERITAGE_ITINERARIES } from '../data/itineraries';
+import { PARTNER_HOTELS, PARTNER_TICKETS, TRAVEL_PARTNERS } from '../data/bookings';
 
 describe('calculateCompatibility', () => {
   it('returns maximum score (99) when all four expectations match identically', () => {
@@ -62,5 +63,15 @@ describe('PDF specification data integrity', () => {
     expect(
       HERITAGE_ITINERARIES.filter((i) => i.region === 'Miền Nam'),
     ).toHaveLength(4);
+  });
+
+  it('includes travel partner tickets and 50%-split hotel stays', () => {
+    expect(TRAVEL_PARTNERS.length).toBeGreaterThanOrEqual(6);
+    expect(PARTNER_TICKETS.some((t) => t.kind === 'flight')).toBe(true);
+    expect(PARTNER_TICKETS.some((t) => t.kind === 'train')).toBe(true);
+    expect(PARTNER_TICKETS.some((t) => t.kind === 'bus')).toBe(true);
+    PARTNER_HOTELS.forEach((h) => {
+      expect(h.sharedPricePerNight).toBe(Math.round(h.fullRoomPricePerNight / 2));
+    });
   });
 });

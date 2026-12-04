@@ -17,7 +17,7 @@ import { useAppState } from '../context/AppStateContext';
 export function TourDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const tour = FEATURED_TOURS.find((t) => t.slug === slug);
-  const { user } = useAppState();
+  const { user, addBooking, setBookingsDrawerOpen } = useAppState();
   const [joinNotice, setJoinNotice] = useState<string | null>(null);
 
   if (!tour) {
@@ -165,38 +165,71 @@ export function TourDetailPage() {
           <div className="sticky top-24 space-y-6">
             <div className="rounded-2xl border border-[var(--color-jade-300)] bg-white p-6 shadow-[var(--shadow-soft)]">
               <p className="text-xs font-medium text-[var(--color-ink-500)]">
-                Chi phí dự kiến mỗi người
+                Chi phí dự kiến mỗi người (đã chia phòng đôi)
               </p>
-              <p className="font-display mt-1 text-3xl font-extrabold text-[var(--color-jade-900)]">
-                {formatVND(tour.estimatedCost)}
-              </p>
+              <div className="mt-1 flex items-baseline gap-2">
+                <p className="font-display text-3xl font-extrabold tabular-nums text-[#E12D2D]">
+                  {formatVND(tour.estimatedCost)}
+                </p>
+                <span className="text-sm tabular-nums text-[var(--color-ink-500)] line-through">
+                  {formatVND(tour.soloRoomCost)}
+                </span>
+              </div>
               <p className="mt-1 text-xs text-[var(--color-ink-700)]">
                 Độ tuổi phù hợp: <strong>{tour.ageRange} tuổi</strong> · Tiết kiệm 50% tiền phòng khi ở ghép đôi
               </p>
 
               <button
                 type="button"
-                onClick={handleJoin}
+                onClick={() => {
+                  const bk = addBooking({
+                    category: 'Chuyến đi ghép',
+                    title: tour.title,
+                    subtitle: `${tour.destination} · ${tour.duration} · Ghép phòng đôi tiết kiệm`,
+                    partnerName: 'SoloMate Tour',
+                    dateLabel: 'Khởi hành cuối tuần này',
+                    totalPrice: tour.estimatedCost,
+                    discountApplied: 0,
+                    sharedRoomSaved: tour.soloRoomCost - tour.estimatedCost,
+                  });
+                  setJoinNotice(
+                    `Đã giữ chỗ chuyến “${tour.title}” (Mã ${bk.bookingCode})! Kiểm tra chi tiết trong mục Đặt chỗ của tôi.`,
+                  );
+                }}
                 className="btn-primary mt-5 w-full text-sm"
               >
-                Gửi lời mời tham gia chuyến đi
+                Đặt giữ chỗ ngay
+              </button>
+              <button
+                type="button"
+                onClick={handleJoin}
+                className="btn-secondary mt-2.5 w-full text-sm"
+              >
+                Gửi lời mời làm quen nhóm
               </button>
               <Link
-                to="/ghep-keo"
-                className="btn-secondary mt-3 w-full text-sm"
+                to="/dat-ve"
+                className="mt-2.5 block text-center text-xs font-semibold text-[var(--color-sky-800)] hover:underline"
               >
-                Tùy chỉnh giờ riêng tư & lọc bạn đi cùng
+                Đặt thêm vé máy bay / tàu xe đến {tour.destination} →
               </Link>
 
               {joinNotice && (
                 <div className="mt-4 rounded-xl border border-[var(--color-sky-300)] bg-[var(--color-sky-100)] p-3.5 text-xs leading-relaxed text-[var(--color-sky-800)]">
                   {joinNotice}
+                  <button
+                    type="button"
+                    onClick={() => setBookingsDrawerOpen(true)}
+                    className="mt-2 block font-bold underline"
+                  >
+                    Mở Đặt chỗ của tôi →
+                  </button>
                   {!isVerified && (
                     <Link
                       to="/auth"
-                      className="mt-2 block font-bold underline"
+                      className="mt-1 block font-bold underline"
                     >
-                      Đến trang Đăng ký & Xác thực CCCD →
+                      Hoàn tất xác thực hồ sơ ngay →
                     </Link>
                   )}
                 </div>
