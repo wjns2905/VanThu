@@ -1,0 +1,62 @@
+:root {
+  /* === LAYER 1: PRIMITIVE TOKENS === */
+  --color-cream-50: #fefcf6;
+  --color-cream-100: #f6f2e7;
+  --color-cream-200: #e5decd;
+
+  --color-sky-100: #e6f2fa;
+  --color-sky-300: #a7cce6;
+  --color-sky-500: #74a7d0;
+  --color-sky-700: #2b648f;
+  --color-sky-800: #1e4b6d;
+
+  --color-sage-100: #e6f3ea;
+  --color-sage-300: #b3d4bb;
+  --color-sage-500: #8fb597;
+  --color-sage-700: #2d6a4c;
+
+  --color-jade-100: #e1f2ee;
+  --color-jade-300: #9dc6bd;
+  --color-jade-500: #5ea093;
+  --color-jade-700: #2b6c61;
+  --color-jade-900: #18423b;
+
+  --color-ink-900: #182d31;
+  --color-ink-700: #334a50;
+  --color-ink-500: #596e73;
+
+  --color-sos-100: #fdeaea;
+  --color-sos-600: #c83e3e;
+  --color-sos-700: #a32b2b;
+
+  --color-amber-100: #fdf4df;
+  --color-amber-600: #b27418;
+
+  /* === LAYER 2: SEMANTIC TOKENS === */
+  --bg-canvas: var(--color-cream-50);
+  --bg-surface: #ffffff;
+  --bg-surface-muted: var(--color-cream-100);
+  --bg-accent-soft: var(--color-jade-100);
+  --bg-shared-slot: var(--color-sky-100);
+  --bg-private-slot: var(--color-sage-100);
+
+  --text-primary: var(--color-ink-900);
+  --text-secondary: var(--color-ink-700);
+  --text-muted: var(--color-ink-500);
+  --text-brand: var(--color-jade-700);
+
+  --border-subtle: var(--color-cream-200);
+  --border-focus: var(--color-sky-700);
+
+  /* === LAYER 3: COMPONENT TOKENS === */
+  --font-display: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+
+  --radius-card: 18px;
+  --radius-control: 12px;
+  --radius-pill: 9999px;
+
+  --shadow-soft: 0 10px 28px -12px rgba(24, 66, 59, 0.1);
+  --shadow-hover: 0 18px 36px -14px rgba(43, 100, 143, 0.18);
+  --transition-ui: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}

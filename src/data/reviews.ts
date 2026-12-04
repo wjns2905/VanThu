@@ -1,0 +1,108 @@
+import type { SafetyPlace, UserReview } from '../types';
+
+export const INITIAL_REVIEWS: UserReview[] = [
+  {
+    id: 'rev-1',
+    authorName: 'Minh Anh',
+    authorAge: 22,
+    authorCity: 'Hà Nội',
+    verified: true,
+    tripName: 'Hà Giang 3 ngày 2 đêm',
+    tourStars: 5,
+    serviceStars: 5,
+    companionStars: 5,
+    comment:
+      'Lần đầu đi Hà Giang một mình mà vẫn có nhóm hợp gu, chia phòng nên tiết kiệm gần một nửa.',
+    behaviorTags: ['Đúng giờ', 'Minh bạch chi tiêu', 'Tôn trọng ranh giới'],
+    image: './assets/tours/tour-ha-giang.jpg',
+    coinsEarned: 15,
+    status: 'Đã duyệt',
+    createdAt: '12/10/2026',
+  },
+  {
+    id: 'rev-2',
+    authorName: 'Thu Hà',
+    authorAge: 24,
+    authorCity: 'Hà Nội',
+    verified: true,
+    tripName: 'Tà Xùa 2 ngày 1 đêm',
+    tourStars: 5,
+    serviceStars: 5,
+    companionStars: 5,
+    comment:
+      'Có nhãn đã xác thực và nút xác nhận an toàn nên mình và gia đình yên tâm hơn nhiều.',
+    behaviorTags: ['Đã xác thực CCCD', 'Hỗ trợ nhiệt tình', 'Đúng giờ'],
+    image: './assets/tours/tour-ta-xua.jpg',
+    coinsEarned: 15,
+    status: 'Đã duyệt',
+    createdAt: '19/10/2026',
+  },
+  {
+    id: 'rev-3',
+    authorName: 'Quốc Bảo',
+    authorAge: 25,
+    authorCity: 'Đà Nẵng',
+    verified: true,
+    tripName: 'Đà Nẵng - Hội An 3 ngày 2 đêm',
+    tourStars: 5,
+    serviceStars: 4,
+    companionStars: 5,
+    comment:
+      'Bảng câu hỏi kỳ vọng giúp mình ghép với người cùng nhịp đi, không bị lệch giờ giấc.',
+    behaviorTags: ['Cùng nhịp di chuyển', 'Minh bạch chi tiêu', 'Tôn trọng giờ riêng'],
+    coinsEarned: 10,
+    status: 'Đã duyệt',
+    createdAt: '27/10/2026',
+  },
+];
+
+export const SAFETY_PLACES: SafetyPlace[] = [
+  {
+    id: 'sp-1',
+    name: 'Công an Phường Bến Nghé / Trung tâm',
+    type: 'Công an',
+    distance: '450 m',
+    address: '32 Nguyễn Trung Trực (Khu vực điểm hẹn)',
+    phone: '113',
+    xPercent: 28,
+    yPercent: 34,
+  },
+  {
+    id: 'sp-2',
+    name: 'Bệnh viện Đa khoa Khu vực',
+    type: 'Bệnh viện',
+    distance: '1.2 km',
+    address: '125 Lê Lợi, Trung tâm thành phố',
+    phone: '115',
+    xPercent: 72,
+    yPercent: 28,
+  },
+  {
+    id: 'sp-3',
+    name: 'Trạm Y tế Lưu động Điểm du lịch',
+    type: 'Trạm y tế',
+    distance: '650 m',
+    address: 'Khu vực Cổng đón khách di sản',
+    phone: '115',
+    xPercent: 60,
+    yPercent: 68,
+  },
+  {
+    id: 'sp-4',
+    name: 'Đội Cảnh sát PCCC & Cứu hộ',
+    type: 'Công an',
+    distance: '1.5 km',
+    address: '08 Trần Hưng Đạo',
+    phone: '114',
+    xPercent: 22,
+    yPercent: 74,
+  },
+];
+
+export const JOINED_TRIPS_FOR_REVIEW = [
+  'Tà Xùa 2 ngày 1 đêm',
+  'Hà Giang 3 ngày 2 đêm',
+  'Đà Lạt 3 ngày 2 đêm',
+  'Tour đêm “Giải mã Hoàng thành Thăng Long”',
+  'Gói bảo hiểm SOS Premium',
+];
