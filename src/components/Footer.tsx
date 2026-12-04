@@ -182,9 +182,9 @@ export function Footer() {
           <div className="md:col-span-5">
             <div className="flex items-center gap-2.5">
               <img
-                src="./assets/brand/logo-solomate.png"
+                src="./assets/brand/logo-mark.png"
                 alt="Logo SoloMate"
-                className="h-10 w-auto rounded-lg"
+                className="h-11 w-11 shrink-0 object-contain"
               />
               <div>
                 <p className="font-display text-base font-bold text-[var(--color-ink-900)]">

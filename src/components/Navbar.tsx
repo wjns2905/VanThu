@@ -33,9 +33,9 @@ export function Navbar() {
           className="flex shrink-0 items-center gap-2.5 rounded-xl py-0.5 pr-2 transition-opacity hover:opacity-90"
         >
           <img
-            src="./assets/brand/logo-solomate.png"
-            alt="SoloMate — Solo Travel Community"
-            className="h-10 w-auto rounded-lg object-contain"
+            src="./assets/brand/logo-mark.png"
+            alt="Logo SoloMate — Solo Travel Community"
+            className="h-10 w-10 shrink-0 object-contain"
           />
           <div className="hidden sm:block">
             <span className="font-display block text-base font-bold tracking-tight text-[var(--color-ink-900)]">
